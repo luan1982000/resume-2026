@@ -1,128 +1,211 @@
-import { moveUp } from "@/styles/effects";
-import { Col, Form, Input, message, Spin } from "antd";
-import { motion } from "framer-motion";
-import { Button } from "@/components";
-import Image from "next/image";
-import arrowRight from "@/assest/image/svg/arrow-right.svg";
-import { useState } from "react";
+"use client";
 
-const { TextArea } = Input;
+import { useSearchParams } from "next/navigation";
+import { FormEvent, Suspense, useEffect, useState } from "react";
 
-export const FeedbackForm: React.FC = () => {
-  const [form] = Form.useForm();
+interface FormState {
+  name: string;
+  email: string;
+  phone: string;
+  budget: string;
+  description: string;
+}
+
+const INITIAL_FORM: FormState = {
+  name: "",
+  email: "",
+  phone: "",
+  budget: "",
+  description: "",
+};
+
+function FeedbackFormInner() {
+  const searchParams = useSearchParams();
+  const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState<{
+    type: "idle" | "success" | "error";
+    message: string;
+  }>({ type: "idle", message: "" });
 
-  const handleSubmit = async (values: any) => {
+  // Carry over selected brief scope from /about closing CTA
+  useEffect(() => {
+    const scope = searchParams.get("scope");
+    if (scope) {
+      setForm((prev) =>
+        prev.description
+          ? prev
+          : {
+              ...prev,
+              description: `Interested in: ${scope}.\n\nProject details: `,
+            },
+      );
+    }
+  }, [searchParams]);
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
     setLoading(true);
+    setStatus({ type: "idle", message: "" });
+
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(values),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
       });
 
       if (response.ok) {
-        message.success("Your request has been sent successfully!");
-        form.resetFields();
+        setStatus({
+          type: "success",
+          message: "Your inquiry has been sent. I will get back to you soon.",
+        });
+        setForm(INITIAL_FORM);
       } else {
-        message.error("Failed to send your request. Please try again.");
+        setStatus({
+          type: "error",
+          message:
+            "Unable to send right now. Please try again or email luan1982000@gmail.com directly.",
+        });
       }
-    } catch (error) {
-      message.error("An error occurred. Please try again.");
+    } catch {
+      setStatus({
+        type: "error",
+        message:
+          "Network error occurred. Please check your connection and try again.",
+      });
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <Col xs={24} md={12}>
-      <Form
-        form={form}
-        layout="vertical"
-        onFinish={handleSubmit}
-        className="contact-form"
-      >
-        <motion.div {...moveUp}>
-          <Form.Item
+    <form
+      onSubmit={handleSubmit}
+      className="contact-form-panel surface-panel-elevated reveal-up"
+      style={{ ["--delay" as string]: "160ms" }}
+      noValidate={false}
+    >
+      <p className="sc-label">Project Inquiry</p>
+      <h2 className="contact-direct__heading">Send a brief</h2>
+
+      <div className="contact-form-fields">
+        <div className="contact-field">
+          <label htmlFor="contact-name" className="contact-field__label">
+            Full Name
+          </label>
+          <input
+            id="contact-name"
             name="name"
-            className="mb-3"
-            label="Họ tên"
-            rules={[{ required: true, message: "Vui lòng nhập họ tên" }]}
-          >
-            <Input placeholder="Họ tên" />
-          </Form.Item>
-        </motion.div>
-        <motion.div {...moveUp}>
-          <Form.Item
-            name="email"
-            label="Your Email"
-            className="mb-3"
-            rules={[
-              { required: true, message: "Vui lòng nhập email" },
-              { type: "email", message: "Email không hợp lệ" },
-            ]}
-          >
-            <Input placeholder="Email" />
-          </Form.Item>
-        </motion.div>
-        <motion.div {...moveUp}>
-          <Form.Item
-            name="phone"
-            label="Số điện thoại"
-            className="mb-3"
-            rules={[{ required: true, message: "Vui lòng nhập số điện thoại" }]}
-          >
-            <Input placeholder="Số điện thoại" />
-          </Form.Item>
-        </motion.div>
-        <motion.div {...moveUp}>
-          <Form.Item
+            type="text"
+            required
+            value={form.name}
+            onChange={(e) => setForm({ ...form, name: e.target.value })}
+            placeholder="Your name"
+            className="contact-input"
+          />
+        </div>
+
+        <div className="contact-field-pair">
+          <div className="contact-field">
+            <label htmlFor="contact-email" className="contact-field__label">
+              Email Address
+            </label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              required
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              placeholder="you@company.com"
+              className="contact-input"
+            />
+          </div>
+
+          <div className="contact-field">
+            <label htmlFor="contact-phone" className="contact-field__label">
+              Phone / WhatsApp
+            </label>
+            <input
+              id="contact-phone"
+              name="phone"
+              type="tel"
+              required
+              value={form.phone}
+              onChange={(e) => setForm({ ...form, phone: e.target.value })}
+              placeholder="+84 ..."
+              className="contact-input"
+            />
+          </div>
+        </div>
+
+        <div className="contact-field">
+          <label htmlFor="contact-budget" className="contact-field__label">
+            Estimated Budget
+          </label>
+          <input
+            id="contact-budget"
             name="budget"
-            label="Ngân sách"
-            className="mb-3"
-            rules={[{ required: true, message: "Vui lòng nhập ngân sách" }]}
-          >
-            <Input placeholder="Chí phí bạn dự định dành cho dự án" />
-          </Form.Item>
-        </motion.div>
-        <motion.div {...moveUp} className="mb-3">
-          <Form.Item
+            type="text"
+            required
+            value={form.budget}
+            onChange={(e) => setForm({ ...form, budget: e.target.value })}
+            placeholder="e.g. $2,000 - $5,000 or Monthly Retainer"
+            className="contact-input"
+          />
+        </div>
+
+        <div className="contact-field">
+          <label htmlFor="contact-description" className="contact-field__label">
+            Project Scope
+          </label>
+          <textarea
+            id="contact-description"
             name="description"
-            label="Mô tả"
-            className="mb-3"
-            rules={[{ required: true, message: "Vui lòng nhập mô tả" }]}
+            rows={4}
+            required
+            value={form.description}
+            onChange={(e) => setForm({ ...form, description: e.target.value })}
+            placeholder="Goals, timeline, and key features you want to ship..."
+            className="contact-input contact-textarea"
+          />
+        </div>
+
+        {status.type !== "idle" ? (
+          <div
+            role="status"
+            className={`contact-status ${
+              status.type === "success" ? "is-success" : "is-error"
+            }`}
           >
-            <TextArea rows={4} placeholder="Mô tả một chút về dự án của bạn" />
-          </Form.Item>
-        </motion.div>
-        <motion.div {...moveUp}>
-          <Form.Item>
-            <Button
-              buttonProps={{
-                className: "more-btn",
-                type: "submit",
-                disabled: loading,
-              }}
-              afterFix={
-                loading ? (
-                  <Spin spinning={loading} className="flex" />
-                ) : (
-                  <Image
-                    className="arrowRight"
-                    priority
-                    src={arrowRight}
-                    alt="arrowRight svg"
-                  />
-                )
-              }
-            >
-              Gửi yêu cầu
-            </Button>
-          </Form.Item>
-        </motion.div>
-      </Form>
-    </Col>
+            {status.message}
+          </div>
+        ) : null}
+
+        <div className="pt-1">
+          <button
+            type="submit"
+            disabled={loading}
+            className="cta-primary w-full sm:w-auto disabled:opacity-60"
+          >
+            <span>{loading ? "Sending..." : "Send Inquiry"}</span>
+            {!loading ? <span aria-hidden="true">→</span> : null}
+          </button>
+        </div>
+      </div>
+    </form>
   );
-};
+}
+
+export const FeedbackForm: React.FC = () => (
+  <Suspense
+    fallback={
+      <div className="contact-form-panel surface-panel-elevated">
+        Loading form...
+      </div>
+    }
+  >
+    <FeedbackFormInner />
+  </Suspense>
+);

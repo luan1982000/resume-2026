@@ -1,21 +1,23 @@
-import { Col, Progress, Row } from "antd";
-import { OverlayLoading } from "..";
-import { Title } from "../title";
-import "./styles.css";
+"use client";
+
+import { useScrollCraft } from "@/lib/useScrollCraft";
+import { useCallback, useRef } from "react";
 import { ListProject } from "./_components";
+import "./styles.css";
 
 export const Project = () => {
-  return (
-    <div className="h-[100vh] overflow-hidden">
-      <div className="h-[100vh] overflow-auto">
-        <OverlayLoading key={`about-overlay`} />
-        <div className="container p-6 pb-[100px] lg:p-0">
-          <Title>
-            My <span className="text-primary">Project</span>
-          </Title>
+  const rootRef = useRef<HTMLDivElement>(null);
+  const scApiRef = useScrollCraft(rootRef, []);
 
-          <ListProject />
-        </div>
+  const handleLayoutChange = useCallback(() => {
+    scApiRef.current?.layout();
+  }, [scApiRef]);
+
+  return (
+    <div ref={rootRef} className="projects-page">
+      <div data-sc-progress aria-hidden="true" />
+      <div className="sc-wrap pb-24">
+        <ListProject onFilterChange={handleLayoutChange} />
       </div>
     </div>
   );

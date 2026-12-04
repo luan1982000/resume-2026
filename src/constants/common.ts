@@ -1,16 +1,19 @@
 export const THEMES = {
   LIGHT: "light",
   DARK: "dark",
-};
+} as const;
+
+export type ThemeMode = (typeof THEMES)[keyof typeof THEMES];
 
 export const TABS = {
   HOME: "Home",
   ABOUT: "About",
-  PROJECT: "Project",
-  ACHIVEVEMENT: "Achive",
+  PROJECT: "Projects",
+  ACHIEVEMENT: "Achievements",
+  ACHIVEVEMENT: "Achievements",
   CONTACT: "Contact",
   BUY_ME_COFFEE: "Donate",
-};
+} as const;
 
 export const ROUTES = {
   HOME: "/",
@@ -19,4 +22,4 @@ export const ROUTES = {
   ACHIEVEMENT: "/achievement",
   CONTACT: "/contact",
   DONATE: "/donate",
-};
+} as const;

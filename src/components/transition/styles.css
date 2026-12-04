@@ -1,0 +1,207 @@
+/* ============================================================================
+   Editorial Aperture Preloader & Route Entrance Choreography
+   100% GPU-composited (transform + opacity + clip-path only)
+   ============================================================================ */
+
+.app-shutter {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-shutter__blade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background-color: #07090c;
+  will-change: transform;
+  transition: transform 520ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.app-shutter__blade--top {
+  top: 0;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.app-shutter__blade--bottom {
+  bottom: 0;
+  border-top: 1px solid rgba(56, 189, 248, 0.12);
+}
+
+.app-shutter.is-parting .app-shutter__blade--top {
+  transform: translate3d(0, -104%, 0);
+}
+
+.app-shutter.is-parting .app-shutter__blade--bottom {
+  transform: translate3d(0, 104%, 0);
+}
+
+.app-shutter__hud {
+  position: relative;
+  z-index: 2;
+  width: min(440px, 84vw);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  color: #f2f4f7;
+  transition: opacity 220ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.app-shutter.is-parting .app-shutter__hud {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.app-shutter__meta,
+.app-shutter__footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--sc-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #96a0b0;
+}
+
+.app-shutter__brand {
+  font-family: var(--sc-font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f2f4f7;
+}
+
+.app-shutter__line-track {
+  position: relative;
+  height: 2px;
+  width: 100%;
+  background-color: rgba(242, 244, 247, 0.12);
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.app-shutter__line-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #38bdf8 0%, #e0f2fe 100%);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.app-shutter__count {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #38bdf8;
+}
+
+/* Route Navigation Sweep */
+.route-sweep {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 150;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--sc-accent), transparent);
+  transform-origin: left center;
+  animation: routeSweepBar 480ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes routeSweepBar {
+  0% {
+    transform: translate3d(-100%, 0, 0) scaleX(0.4);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(100%, 0, 0) scaleX(1);
+    opacity: 0;
+  }
+}
+
+/* Page Stage Entrance (backwards fill-mode so NO transform persists to trap position:fixed) */
+.page-stage {
+  animation: pageStageIn 520ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+
+@keyframes pageStageIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Reusable Staggered Choreography Primitives */
+.reveal-up {
+  animation: revealUpAnim 640ms cubic-bezier(0.23, 1, 0.32, 1) var(--delay, 0ms) backwards;
+}
+
+.reveal-clip {
+  animation: revealClipAnim 800ms cubic-bezier(0.23, 1, 0.32, 1) var(--delay, 120ms) backwards;
+}
+
+.reveal-scale {
+  animation: revealScaleAnim 720ms cubic-bezier(0.23, 1, 0.32, 1) var(--delay, 80ms) backwards;
+}
+
+@keyframes revealUpAnim {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes revealClipAnim {
+  from {
+    clip-path: inset(0 0 100% 0 round var(--sc-r-lg));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--sc-r-lg));
+  }
+}
+
+@keyframes revealScaleAnim {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shutter,
+  .route-sweep {
+    display: none;
+  }
+  .page-stage,
+  .reveal-up,
+  .reveal-clip,
+  .reveal-scale {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

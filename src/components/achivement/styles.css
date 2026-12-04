@@ -1,37 +1,753 @@
-.card-info {
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(1.2px);
-  -webkit-backdrop-filter: blur(1.2px);
-  border: 1px solid rgba(0, 123, 167, 0.3);
-  border-radius: 8px;
-  padding: 8px 16px 16px 32px;
-  h3 {
-    display: inline-block;
-    margin: 0;
-    font-size: 50px;
-    font-weight: 700;
-    &::after {
-      content: "+";
-      position: absolute;
-      right: -24px;
-      font-size: 33px;
-      font-weight: 300;
-      top: 2px;
-    }
-  }
-  p {
-    padding-left: 45px;
-    &::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 13px;
-      width: 30px;
-      height: 1px;
-      background: var(--color-typography);
-    }
+/* ============================================================================
+   Achievements — Hall of Credentials Exhibition Architecture
+   ============================================================================ */
+
+.ach-page {
+  min-height: 100vh;
+}
+
+/* Header & Issuer Monolith Grid */
+.ach-hero {
+  padding-top: clamp(6.5rem, 10vw, 8.5rem);
+  padding-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: end;
+}
+
+@media (max-width: 960px) {
+  .ach-hero {
+    grid-template-columns: 1fr;
+    align-items: start;
   }
 }
-.ant-progress-text {
-  color: var(--color-typography) !important;
+
+.ach-hero__eyebrow {
+  color: #fbbf24;
+  margin-bottom: 0.75rem;
+}
+
+.ach-hero__title {
+  margin: 0;
+  color: var(--sc-ink);
+}
+
+.ach-hero__sub {
+  margin-top: 1rem;
+  max-width: 52ch;
+}
+
+.ach-issuer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.ach-issuer-card {
+  text-align: left;
+  border-radius: var(--sc-r-md);
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  cursor: pointer;
+  transition: transform 180ms var(--sc-ease-out),
+    border-color 200ms var(--sc-ease-out),
+    box-shadow 200ms var(--sc-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ach-issuer-card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--issuer-accent) 55%, transparent);
+  }
+}
+
+.ach-issuer-card.is-selected {
+  border-color: var(--issuer-accent);
+  background: linear-gradient(
+    145deg,
+    color-mix(in oklab, var(--issuer-accent) 14%, var(--sc-surface)) 0%,
+    var(--sc-surface) 100%
+  );
+  box-shadow: 0 8px 24px -10px color-mix(in oklab, var(--issuer-accent) 45%, transparent);
+}
+
+.ach-issuer-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+}
+
+.ach-issuer-card__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.ach-issuer-card__count {
+  font-family: var(--sc-font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--sc-ink);
+}
+
+.ach-issuer-card__name {
+  font-family: var(--sc-font-display);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--sc-ink);
+}
+
+.ach-issuer-card__tag {
+  font-family: var(--sc-font-mono);
+  font-size: 0.7rem;
+  color: var(--sc-ink-soft);
+}
+
+/* ============================================================================
+   Flagship Interactive Spotlight Pedestal
+   ============================================================================ */
+.ach-spotlight {
+  border-radius: var(--sc-r-lg);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 18% 25%,
+    color-mix(in oklab, var(--spot-accent, var(--sc-accent)) 12%, var(--sc-surface)) 0%,
+    var(--sc-surface) 64%
+  );
+  transition: background 360ms var(--sc-ease-out);
+}
+
+@media (max-width: 980px) {
+  .ach-spotlight {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ach-spotlight__stage {
+  position: relative;
+}
+
+.ach-spotlight__frame {
+  position: relative;
+  border-radius: var(--sc-r-md);
+  overflow: hidden;
+  border: 1px solid var(--sc-hairline-strong);
+  box-shadow: var(--sc-e3);
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+  background-color: var(--sc-surface-2);
+  animation: spotlightFade 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes spotlightFade {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ach-spotlight__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ach-spotlight__zoom {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: var(--sc-r-pill);
+  background-color: rgba(11, 13, 16, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(242, 244, 247, 0.2);
+  color: #f2f4f7;
+  font-family: var(--sc-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  opacity: 0.9;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.ach-spotlight__frame:hover .ach-spotlight__zoom {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.ach-spotlight__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.ach-spotlight__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--sc-font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ach-spotlight__badge {
+  font-weight: 600;
+}
+
+.ach-spotlight__date {
+  color: var(--sc-ink-soft);
+}
+
+.ach-spotlight__title {
+  margin-top: 0.65rem;
+  color: var(--sc-ink);
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+}
+
+.ach-spotlight__desc {
+  margin: 0.75rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.56;
+  color: var(--sc-ink-soft);
+}
+
+.ach-spotlight__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.ach-spotlight__switcher {
+  margin-top: 1.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--sc-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ach-switch-row {
+  text-align: left;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.62rem 0.8rem;
+  border-radius: var(--sc-r-md);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 180ms var(--sc-ease-out),
+    border-color 180ms var(--sc-ease-out);
+}
+
+.ach-switch-row:hover {
+  background-color: color-mix(in oklab, var(--sc-ink) 5%, transparent);
+}
+
+.ach-switch-row.is-active {
+  background-color: color-mix(in oklab, var(--row-accent) 12%, transparent);
+  border-color: color-mix(in oklab, var(--row-accent) 42%, transparent);
+}
+
+.ach-switch-row__num {
+  font-family: var(--sc-font-mono);
+  font-size: 0.74rem;
+  color: var(--row-accent, var(--sc-accent));
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.ach-switch-row__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ach-switch-row__name {
+  font-family: var(--sc-font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--sc-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ach-switch-row__issuer {
+  font-family: var(--sc-font-mono);
+  font-size: 0.69rem;
+  color: var(--sc-ink-soft);
+}
+
+/* ============================================================================
+   Exhibition Wall & Liquid Sliding Filter Dock
+   ============================================================================ */
+.ach-wall {
+  margin-top: clamp(3rem, 6vw, 4.75rem);
+}
+
+.ach-wall__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.ach-filter-dock {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 999px;
+  background-color: var(--sc-surface);
+  border: 1px solid var(--sc-hairline-strong);
+  box-shadow: var(--sc-edge);
+  max-width: 100%;
+}
+
+.ach-filter-slider {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  background: color-mix(in oklab, var(--filter-accent) 18%, var(--sc-surface-2));
+  border: 1px solid color-mix(in oklab, var(--filter-accent) 48%, transparent);
+  box-shadow: 0 4px 16px -6px color-mix(in oklab, var(--filter-accent) 50%, transparent);
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 300ms ease,
+    border-color 300ms ease;
+}
+
+.ach-filter-slider.is-ready {
+  opacity: 1;
+}
+
+@media (max-width: 680px) {
+  .ach-filter-dock {
+    border-radius: var(--sc-r-lg);
+  }
+  .ach-filter-slider {
+    display: none;
+  }
+}
+
+.ach-filter-tab {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.92rem;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--sc-ink-soft);
+  font-family: var(--sc-font-display);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.ach-filter-tab:hover,
+.ach-filter-tab.is-active {
+  color: var(--sc-ink);
+  font-weight: 600;
+}
+
+.ach-filter-tab__count {
+  font-family: var(--sc-font-mono);
+  font-size: 0.7rem;
+  opacity: 0.72;
+}
+
+/* Asymmetric Bento Exhibition Grid */
+.ach-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 1024px) {
+  .ach-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ach-bento-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ach-card {
+  text-align: left;
+  border-radius: var(--sc-r-lg);
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms var(--sc-ease-out),
+    box-shadow 220ms var(--sc-ease-out);
+}
+
+@media (min-width: 1025px) {
+  .ach-card.is-wide {
+    grid-column: span 2;
+  }
+
+  .ach-card.is-wide .ach-card__media {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ach-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklab, var(--card-accent) 60%, transparent);
+    box-shadow:
+      var(--sc-edge),
+      0 18px 40px -16px color-mix(in oklab, var(--card-accent) 32%, rgba(0, 0, 0, 0.7));
+  }
+
+  .ach-card:hover .ach-card__img {
+    transform: scale(1.03);
+  }
+
+  .ach-card:hover .ach-card__overlay {
+    opacity: 1;
+  }
+}
+
+.ach-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: var(--sc-surface-2);
+  overflow: hidden;
+  border-bottom: 1px solid var(--sc-hairline);
+}
+
+.ach-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ach-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(11, 13, 16, 0.65) 0%,
+    transparent 55%
+  );
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0.9rem;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.ach-card__inspect {
+  padding: 0.36rem 0.78rem;
+  border-radius: var(--sc-r-pill);
+  background-color: rgba(11, 13, 16, 0.85);
+  border: 1px solid rgba(242, 244, 247, 0.24);
+  color: #f2f4f7;
+  font-family: var(--sc-font-mono);
+  font-size: 0.7rem;
+}
+
+/* Authentic Anthropic Certificate Miniature Plaque */
+.ach-plaque {
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  color: #16181a;
+}
+
+.ach-plaque__inner {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(22, 24, 26, 0.14);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.ach-plaque__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.24rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(22, 24, 26, 0.65);
+  font-family: var(--sc-font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.ach-plaque__check {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  border: 1px solid rgba(22, 24, 26, 0.65);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.56rem;
+}
+
+.ach-plaque__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.ach-plaque__recipient {
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  color: #16181a;
+}
+
+.ach-plaque__sub {
+  font-family: Georgia, serif;
+  font-size: 0.68rem;
+  opacity: 0.72;
+}
+
+.ach-plaque__course {
+  margin: 0.2rem 0 0;
+  font-family: var(--sc-font-display);
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #111315;
+  max-width: 24ch;
+}
+
+.ach-plaque__brand {
+  font-family: var(--sc-font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #16181a;
+}
+
+.ach-card__body {
+  padding: 1.15rem 1.3rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.ach-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--sc-font-mono);
+  font-size: 0.71rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ach-card__issuer {
+  font-weight: 600;
+}
+
+.ach-card__date {
+  color: var(--sc-ink-soft);
+}
+
+.ach-card__title {
+  margin: 0;
+  font-family: var(--sc-font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--sc-ink);
+  line-height: 1.32;
+}
+
+.ach-card__summary {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--sc-ink-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ============================================================================
+   Portal Lightbox Preview
+   ============================================================================ */
+.ach-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  background-color: rgba(6, 9, 13, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.ach-lightbox__panel {
+  width: min(1000px, 100%);
+  max-height: 92vh;
+  border-radius: var(--sc-r-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ach-lightbox__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.35rem;
+  border-bottom: 1px solid var(--sc-hairline);
+}
+
+.ach-lightbox__kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--sc-font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sc-ink-soft);
+}
+
+.ach-lightbox__title {
+  margin: 0.2rem 0 0;
+  font-family: var(--sc-font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--sc-ink);
+}
+
+.ach-lightbox__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ach-lightbox__btn {
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--sc-r-pill);
+  border: 1px solid var(--sc-hairline-strong);
+  background-color: var(--sc-surface-2);
+  color: var(--sc-ink);
+  font-family: var(--sc-font-mono);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.ach-lightbox__icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--sc-r-pill);
+  border: 1px solid var(--sc-hairline-strong);
+  background-color: var(--sc-surface-2);
+  color: var(--sc-ink);
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ach-lightbox__icon-btn:hover,
+.ach-lightbox__btn:hover {
+  border-color: var(--sc-accent);
+  color: var(--sc-accent);
+}
+
+.ach-lightbox__body {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  background-color: var(--sc-canvas);
+}
+
+.ach-lightbox__img {
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--sc-r-md);
+}
+
+.ach-lightbox__iframe {
+  width: 100%;
+  height: 70vh;
+  border: 0;
+  border-radius: var(--sc-r-md);
+  background-color: #ffffff;
+}
+
+.ach-lightbox__foot {
+  padding: 0.85rem 1.35rem;
+  border-top: 1px solid var(--sc-hairline);
+}
+
+.ach-lightbox__foot p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--sc-ink-soft);
 }

@@ -1,475 +1,516 @@
 "use client";
 
-import { Button, Col, Timeline } from "antd";
-import { motion } from "framer-motion";
-
-import { useState } from "react";
-import { ModalDetail } from ".";
+import { LIST_PROJECTS, ProjectCategory, ProjectItem } from "@/data";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+import { ModalDetail } from "./ModalDetail";
 import "./list-project.css";
 
-const RESPONSIBILITY_FRONTEND = (
-  <div>
-    <ol>
-      <li>Coding and maintain system with Front-end site</li>
-    </ol>
-  </div>
-);
-
-const RESPONSIBILITY_FULLSTACK = (
-  <div>
-    <ol>
-      <li>Work directly with customers</li>
-      <li>
-        Coding and maintain system with Front-end mainly, Back-end sometime
-      </li>
-    </ol>
-  </div>
-);
-
-const TECHNOLOGIES_NEXTJS = (
-  <div>
-    <ul>
-      <li>Next Js</li>
-    </ul>
-  </div>
-);
-
-const TECHNOLOGIES_REACT_NODE = (
-  <div>
-    <ul>
-      <li>React Js</li>
-      <li>Node Js</li>
-    </ul>
-  </div>
-);
-
-const LINKS = {
-  LUYENVIET: "https://luyenviet.io/",
-  CODE_VISTA: "https://codevista.ai/",
-  LUAN_BLOG: "https://luan-blog-2025.vercel.app/",
-  AIC_CENTER: "https://fpt-aicenter.com/en",
-  PIPEFLARE: "https://pipeflare.io/",
-  HORIZEN: "https://www.horizen.io/",
-  BICYCLE_BLUE_BOOK: "https://www.bicyclebluebook.com/",
-  INTELADS: "https://intelads.vn/",
-};
-
-const LIST_PROJECTS = [
-  {
-    id: "pas-brain-ai",
-    name: "PAS Brain AI",
-    business: `An AI-powered Wiki project that enables easy access to SharePoint and aggregates internal company information.`,
-    responsibility: (
-      <div>
-        <ol>
-          <li>Worked directly with clients</li>
-          <li>
-            Collaborated with Front-End, Back-End, and AI Engineering teams
-          </li>
-        </ol>
-      </div>
-    ),
-    technologies: (
-      <div>
-        <ul>
-          <li>React</li>
-          <li>Python</li>
-          <li>LangChain</li>
-          <li>LangGraph</li>
-          <li>Azure</li>
-        </ul>
-      </div>
-    ),
-    size: "More than 20",
-    role: "FullStack SE, AIE",
-    time: "MARCH 2026 - NOW",
-    link: null,
-    country: "Germany",
-  },
-  {
-    id: "Luyen Viet With AI",
-    name: "Luyen Viet With AI",
-    business: `AI support to help Vietnamese learners practice writing skills`,
-    responsibility: "Do everything from A to Z",
-    technologies: (
-      <div>
-        <ul>
-          <li>Next Js</li>
-          <li>Postgre</li>
-          <li>Docker</li>
-          <li>OpenAI</li>
-        </ul>
-      </div>
-    ),
-    size: "1",
-    role: "Owner - Fullstack",
-    time: "Oct 2025 - Now",
-    link: LINKS.LUYENVIET,
-  },
-  {
-    id: "Code Vista",
-    name: "Code Vista",
-    business: `AI chatbot for developers, allowing them to ask questions and receive
-          answers about code, as well as generate code snippets based on
-          natural language descriptions`,
-    responsibility: RESPONSIBILITY_FRONTEND,
-    technologies: TECHNOLOGIES_NEXTJS,
-    size: "1",
-    role: "FE",
-    time: "JAN 2025 - APRIL 2025",
-    link: LINKS.CODE_VISTA,
-  },
-  {
-    id: "luan-blog",
-    name: "Luan Blog",
-    business: `A blog for sharing knowledge and experience in
-          programming`,
-    responsibility: RESPONSIBILITY_FULLSTACK,
-    technologies: (
-      <div>
-        <ul>
-          <li>Next Js</li>
-          <li>Node Js</li>
-          <li>Express</li>
-          <li>MongoDB</li>
-        </ul>
-      </div>
-    ),
-    size: "1",
-    role: "Full-stack",
-    time: "MARCH 2025 - APRIL 2025",
-    link: LINKS.LUAN_BLOG,
-  },
-  {
-    id: "test-vista",
-    name: "TEST-VISTA",
-    business: `The AI project allows the generation of test cases automatically`,
-    responsibility: RESPONSIBILITY_FRONTEND,
-    technologies: (
-      <div>
-        <ul>
-          <li>Next Js</li>
-          <li>Node Js</li>
-          <li>Redis</li>
-          <li>MongoDB</li>
-        </ul>
-      </div>
-    ),
-    size: "8",
-    role: "Front-End",
-    time: "APRIL 2024 - PRESENT",
-    link: null,
-  },
-  {
-    id: "aic-center",
-    name: "AI-CENTER LANDING PAGE",
-    business: `Introduce for AI center department`,
-    responsibility: RESPONSIBILITY_FRONTEND,
-    technologies: TECHNOLOGIES_NEXTJS,
-    size: "3",
-    role: "Front-End",
-    time: "MARCH 2024 - APRIL-2024",
-    link: LINKS.AIC_CENTER,
-  },
-  {
-    id: "pm-gpt",
-    name: "PM-GPT",
-    business: `AI project supports all managers and members in easily generating
-            and assigning tasks to team members. Integration with Jira allows
-            for the synchronization of all tasks and user stories`,
-    responsibility: (
-      <div>
-        <ol>
-          <li>
-            Developing the entire front-end of the site with complex systems
-            such as OAuth2, Socket.IO, Jira authentication, and Jira
-            synchronization.
-          </li>
-        </ol>
-      </div>
-    ),
-    technologies: (
-      <div>
-        <ul>
-          <li>React Js</li>
-          <li>Node Js</li>
-          <li>Socket IO</li>
-          <li>Langchain</li>
-          <li>GPT-Model</li>
-        </ul>
-      </div>
-    ),
-    size: "2",
-    role: "Front-End",
-    time: "JAN 2024 - MARCH-2024",
-  },
-  {
-    id: "cobol-migration",
-    name: "COBOL-MIGRATION",
-    business: `Utilizing AI for autocompletion and analyzing repositories written in the COBOL language, and translating them into other languages.`,
-    responsibility: RESPONSIBILITY_FRONTEND,
-    technologies: (
-      <div>
-        <ul>
-          <li>React Js</li>
-          <li>Node Js</li>
-          <li>Python</li>
-          <li>GPT-Model</li>
-        </ul>
-      </div>
-    ),
-    size: "More than 10",
-    role: "Front-End",
-    time: "AUGUS 2023 - JAN-2024",
-  },
-  {
-    id: 1,
-    name: "I-nautix",
-    business: `Global Market Place for Inspectors and Inspection
-          Management`,
-    responsibility: (
-      <div>
-        <ol>
-          <li>Work directly with customers</li>
-          <li>Coding and maintain system with Front-end leader side</li>
-          <li>Review members code and deloy</li>
-        </ol>
-      </div>
-    ),
-    technologies: (
-      <div>
-        <ul>
-          <li>React Js</li>
-          <li>Nest Js</li>
-          <li>Node Js</li>
-          <li>My Sql</li>
-        </ul>
-      </div>
-    ),
-    // link: 'https://dev.i-nautix.com/',
-    size: "More than 20",
-    role: "Front-End Leader",
-    time: "APRIL 2022 - AGUST-2023",
-  },
-  {
-    id: 2,
-    name: "Angkorpass reseller",
-    business: `Selling and managing tickets for angkor temple.`,
-    responsibility: RESPONSIBILITY_FRONTEND,
-    technologies: (
-      <div>
-        <ul>
-          <li>React Js</li>
-          <li>Node Js</li>
-          <li>My Sql</li>
-        </ul>
-      </div>
-    ),
-    size: "2",
-    role: "Front-End Developer",
-    link: "",
-    time: "MARCH 2022 - APRIL 2022",
-  },
-  {
-    id: 3,
-    name: "Pipeflare",
-    business: `Marketing Zen crypto currency.(Belong project
-          Zen)`,
-    responsibility: (
-      <div>
-        <ol>
-          <li>Work directly with customers</li>
-          <li>
-            Coding and maintain system with Front-end mainly, Back-end sometime
-          </li>
-        </ol>
-      </div>
-    ),
-    technologies: (
-      <div>
-        <ul>
-          <li>Javascript</li>
-          <li>Css</li>
-          <li>PHP</li>
-          <li>Laravel</li>
-          <li>My SQL</li>
-        </ul>
-      </div>
-    ),
-    size: "More than 20",
-    role: "FULL STACK Developer",
-    link: LINKS.PIPEFLARE,
-  },
-  {
-    id: 4,
-    name: "Horizen",
-    business: `Marketing Zen crypto currency.(Belong project
-          Zen)`,
-    responsibility: (
-      <div>
-        <ol>
-          <li>Work directly with customers</li>
-          <li>
-            {" "}
-            Coding and maintain system with Front-end mainly, Back-end sometime
-          </li>
-        </ol>
-      </div>
-    ),
-    technologies: (
-      <div>
-        <ul>
-          <li>Ruby</li>
-          <li>Javscript Js</li>
-          <li>Scss</li>
-        </ul>
-      </div>
-    ),
-    size: "More than 20",
-    role: "FULL STACK Developer",
-    link: LINKS.HORIZEN,
-  },
-  {
-    id: 5,
-    name: "Bicycle Blue Book V3",
-    business: `A Marketplace helps you buying and selling
-          bicycles easily`,
-    responsibility: RESPONSIBILITY_FRONTEND,
-    technologies: (
-      <div>
-        <ul>
-          <li>Next Js</li>
-          <li>Typescript Js</li>
-          <li>Node Js</li>
-          <li>Express</li>
-        </ul>
-      </div>
-    ),
-    size: "8",
-    role: "Front-End Developer",
-    // link: 'https://www.bicyclebluebook.com/',
-    time: "FEBRUARY 2021 - MAY 2021",
-  },
-  {
-    id: 6,
-    name: "Bicycle Blue Book",
-    business: ` A Marketplace helps you buying and selling
-          bicycles easily.`,
-    responsibility: RESPONSIBILITY_FRONTEND,
-    technologies: TECHNOLOGIES_REACT_NODE,
-    size: "More than 20",
-    role: "Front-End Developer",
-    link: LINKS.BICYCLE_BLUE_BOOK,
-    time: "APRIL 2020 - FEBRUARY 2021",
-  },
-  {
-    id: 7,
-    name: "IntelAds",
-    business: `Deliver advertising through outdoor signage and
-          buses quickly and easily`,
-    responsibility: (
-      <div>
-        <ol>
-          <li>Work directly with customers</li>
-          <li>Coding and maintain system with Front-end mainly, sometime BE</li>
-          <li>Review members code and deloy</li>
-        </ol>
-      </div>
-    ),
-    technologies: (
-      <div>
-        <ul>
-          <li>React Js</li>
-          <li>Javascript</li>
-          <li>Java</li>
-          <li>Postgre Sql</li>
-        </ul>
-      </div>
-    ),
-    size: "More than 5",
-    role: "FULL STACK Developer",
-    link: LINKS.INTELADS,
-    time: "AUGUST 2019 - MARCH 2020",
-  },
+const CATEGORY_META: {
+  id: ProjectCategory;
+  label: string;
+  accent: string;
+  sub: string;
+}[] = [
+  { id: "All", label: "All Work", accent: "#34d399", sub: "2019 to 2026" },
+  { id: "AI & LLM", label: "AI & LLM", accent: "#38bdf8", sub: "Agents & RAG" },
+  { id: "Full-Stack", label: "Full-Stack", accent: "#34d399", sub: "End-to-End" },
+  { id: "Front-End", label: "Front-End", accent: "#fbbf24", sub: "UI Systems" },
 ];
 
-const ColMotion = motion.create(Col);
+const FEATURED_PROJECTS = LIST_PROJECTS.filter((p) => p.featured);
 
-export const ListProject = () => {
-  const [projectSelected, setProjectSelected] = useState<any>(null);
+function getCategoryAccent(category: ProjectItem["category"]): string {
+  if (category === "AI & LLM") return "#38bdf8";
+  if (category === "Full-Stack") return "#34d399";
+  return "#fbbf24";
+}
+
+function extractYear(time: string): string {
+  const match = time.match(/20\d{2}/);
+  return match ? match[0] : "2026";
+}
+
+/** Architectural minimalist SVG schematics unique per featured project */
+const ProjectSchematic = ({
+  id,
+  accent,
+}: {
+  id: string;
+  accent: string;
+}) => {
+  if (id === "pas-brain-ai") {
+    return (
+      <svg viewBox="0 0 360 120" fill="none" className="proj-schematic" aria-hidden="true">
+        <line x1="24" y1="60" x2="336" y2="60" stroke="currentColor" strokeOpacity="0.1" />
+        <path d="M52 60 H132 L164 32 H242 L274 60 H314" stroke={accent} strokeWidth="1.6" />
+        <path d="M132 60 L164 88 H242 L274 60" stroke={accent} strokeOpacity="0.45" strokeWidth="1.3" />
+        <circle cx="52" cy="60" r="5" fill={accent} />
+        <circle cx="164" cy="32" r="4" fill="#f2f4f7" />
+        <circle cx="242" cy="32" r="4" fill="#f2f4f7" />
+        <circle cx="164" cy="88" r="3.5" fill={accent} />
+        <circle cx="242" cy="88" r="3.5" fill={accent} />
+        <circle cx="314" cy="60" r="6" stroke={accent} strokeWidth="1.6" />
+        <text x="38" y="44" fill="currentColor" fillOpacity="0.55" fontSize="9" fontFamily="monospace">SHAREPOINT</text>
+        <text x="172" y="22" fill={accent} fontSize="9" fontFamily="monospace">LANGGRAPH</text>
+        <text x="284" y="44" fill="currentColor" fillOpacity="0.7" fontSize="9" fontFamily="monospace">WIKI AI</text>
+      </svg>
+    );
+  }
+  if (id === "luyen-viet-with-ai") {
+    return (
+      <svg viewBox="0 0 360 120" fill="none" className="proj-schematic" aria-hidden="true">
+        <rect x="40" y="24" width="128" height="72" rx="8" stroke="currentColor" strokeOpacity="0.18" />
+        <line x1="56" y1="44" x2="144" y2="44" stroke="currentColor" strokeOpacity="0.28" strokeWidth="2" />
+        <line x1="56" y1="58" x2="128" y2="58" stroke="currentColor" strokeOpacity="0.18" strokeWidth="2" />
+        <line x1="56" y1="72" x2="136" y2="72" stroke={accent} strokeWidth="2" />
+        <path d="M168 60 H218" stroke={accent} strokeWidth="1.6" strokeDasharray="4 4" />
+        <circle cx="268" cy="60" r="30" stroke={accent} strokeWidth="1.5" strokeOpacity="0.6" />
+        <circle cx="268" cy="60" r="16" stroke={accent} strokeWidth="1.5" />
+        <circle cx="268" cy="60" r="4" fill={accent} />
+        <text x="234" y="106" fill={accent} fontSize="9" fontFamily="monospace">LUYENVIET.IO</text>
+      </svg>
+    );
+  }
+  if (id === "code-vista") {
+    return (
+      <svg viewBox="0 0 360 120" fill="none" className="proj-schematic" aria-hidden="true">
+        <path d="M74 38 L46 60 L74 82" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M120 38 L148 60 L120 82" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <line x1="104" y1="34" x2="90" y2="86" stroke="currentColor" strokeOpacity="0.4" strokeWidth="1.6" />
+        <rect x="184" y="28" width="136" height="64" rx="8" stroke={accent} strokeOpacity="0.45" />
+        <line x1="200" y1="48" x2="294" y2="48" stroke={accent} strokeWidth="1.8" />
+        <line x1="200" y1="62" x2="268" y2="62" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1.8" />
+        <line x1="200" y1="76" x2="282" y2="76" stroke="currentColor" strokeOpacity="0.2" strokeWidth="1.8" />
+      </svg>
+    );
+  }
   return (
-    <div className="mb-10">
-      <Timeline
-        mode="alternate"
-        className="timeline"
-        items={LIST_PROJECTS.map((i, index) => ({
-          label: <span className="timeline-date">{i.time}</span>,
-          children: (
-            <ColMotion
-              initial={{
-                opacity: 0,
-                x: index % 2 === 0 ? -40 : 40,
-                scale: 0.92,
+    <svg viewBox="0 0 360 120" fill="none" className="proj-schematic" aria-hidden="true">
+      <rect x="38" y="34" width="68" height="52" rx="6" stroke="currentColor" strokeOpacity="0.22" />
+      <rect x="146" y="24" width="68" height="72" rx="6" stroke={accent} strokeWidth="1.6" />
+      <rect x="254" y="34" width="68" height="52" rx="6" stroke="currentColor" strokeOpacity="0.22" />
+      <line x1="106" y1="60" x2="146" y2="60" stroke={accent} strokeWidth="1.5" />
+      <line x1="214" y1="60" x2="254" y2="60" stroke={accent} strokeWidth="1.5" />
+      <circle cx="180" cy="60" r="6" fill={accent} />
+      <text x="158" y="108" fill={accent} fontSize="9" fontFamily="monospace">JIRA SYNC</text>
+    </svg>
+  );
+};
+
+interface ListProjectProps {
+  onFilterChange?: () => void;
+}
+
+export const ListProject = ({ onFilterChange }: ListProjectProps) => {
+  const [selectedCategory, setSelectedCategory] =
+    useState<ProjectCategory>("All");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  // Sliding filter pill measurement
+  const filterBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [pillPos, setPillPos] = useState({ left: 0, width: 0, ready: false });
+
+  const filteredProjects =
+    selectedCategory === "All"
+      ? LIST_PROJECTS
+      : LIST_PROJECTS.filter((p) => p.category === selectedCategory);
+
+  const activeFilterIdx = Math.max(
+    0,
+    CATEGORY_META.findIndex((c) => c.id === selectedCategory),
+  );
+  const activeAccent = CATEGORY_META[activeFilterIdx]?.accent || "#34d399";
+
+  const selectedIndex = selectedId
+    ? filteredProjects.findIndex((p) => p.id === selectedId)
+    : -1;
+  const projectSelected =
+    selectedIndex >= 0
+      ? filteredProjects[selectedIndex]
+      : selectedId
+        ? LIST_PROJECTS.find((p) => p.id === selectedId) || null
+        : null;
+
+  const measurePill = useCallback(() => {
+    const el = filterBtnRefs.current[activeFilterIdx];
+    if (!el) return;
+    setPillPos({ left: el.offsetLeft, width: el.offsetWidth, ready: true });
+  }, [activeFilterIdx]);
+
+  useLayoutEffect(() => {
+    measurePill();
+  }, [measurePill]);
+
+  useEffect(() => {
+    window.addEventListener("resize", measurePill, { passive: true });
+    return () => window.removeEventListener("resize", measurePill);
+  }, [measurePill]);
+
+  const handleCategoryClick = (cat: ProjectCategory) => {
+    setSelectedCategory(cat);
+    window.setTimeout(() => onFilterChange?.(), 60);
+  };
+
+  const handleStepModal = useCallback(
+    (delta: number) => {
+      if (!selectedId) return;
+      const list = selectedIndex >= 0 ? filteredProjects : LIST_PROJECTS;
+      const curr = list.findIndex((p) => p.id === selectedId);
+      if (curr < 0) return;
+      const next = (curr + delta + list.length) % list.length;
+      setSelectedId(list[next].id);
+    },
+    [selectedId, selectedIndex, filteredProjects],
+  );
+
+  return (
+    <div className="projects-studio">
+      {/* =====================================================================
+          SECTION 1: ASYMMETRIC STUDIO HEADER + CLICKABLE DOMAIN MONOLITHS
+         ===================================================================== */}
+      <header className="proj-hero">
+        <div>
+          <p
+            className="sc-label proj-hero__eyebrow reveal-up"
+            style={{ ["--delay" as string]: "40ms" }}
+          >
+            Engineering Portfolio · 2019 to 2026
+          </p>
+          <h1
+            className="sc-display sc-display--lg proj-hero__title reveal-up"
+            style={{ ["--delay" as string]: "110ms" }}
+          >
+            Shipped <span className="text-primary">Systems</span> &amp; AI
+            Products.
+          </h1>
+          <p
+            className="sc-body proj-hero__sub reveal-up"
+            style={{ ["--delay" as string]: "180ms" }}
+          >
+            15 documented engagements across enterprise AI platforms, solo SaaS
+            launches, and high-traffic global marketplaces.
+          </p>
+        </div>
+
+        <div
+          className="proj-domain-strip reveal-up"
+          style={{ ["--delay" as string]: "220ms" }}
+        >
+          {CATEGORY_META.slice(1).map((cat) => {
+            const count = LIST_PROJECTS.filter(
+              (p) => p.category === cat.id,
+            ).length;
+            const active = selectedCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => handleCategoryClick(active ? "All" : cat.id)}
+                className={`proj-domain-card surface-panel ${active ? "is-active" : ""}`}
+                style={
+                  { ["--dom-accent" as string]: cat.accent } as React.CSSProperties
+                }
+              >
+                <div className="proj-domain-card__top">
+                  <span
+                    className="proj-domain-card__dot"
+                    style={{ backgroundColor: cat.accent }}
+                    aria-hidden="true"
+                  />
+                  <span className="proj-domain-card__num sc-nums">
+                    {String(count).padStart(2, "0")}
+                  </span>
+                </div>
+                <span className="proj-domain-card__name">{cat.label}</span>
+                <span className="proj-domain-card__sub">{cat.sub}</span>
+              </button>
+            );
+          })}
+        </div>
+      </header>
+
+      {/* =====================================================================
+          SECTION 2: FLAGSHIP 2x2 CASE-STUDY BENTO (Shown on "All" view)
+         ===================================================================== */}
+      {selectedCategory === "All" ? (
+        <section
+          className="proj-featured-section reveal-scale"
+          style={{ ["--delay" as string]: "220ms" }}
+          aria-label="Featured flagship projects"
+        >
+          <div className="proj-section-head">
+            <div>
+              <p className="sc-label">Flagship Builds</p>
+              <h2 className="sc-display sc-display--md mt-1">
+                Highlighted AI &amp; Product Architecture
+              </h2>
+            </div>
+          </div>
+
+          <div className="proj-bento">
+            {FEATURED_PROJECTS.map((project) => {
+              const accent = getCategoryAccent(project.category);
+              return (
+                <article
+                  key={project.id}
+                  className="proj-bento-card surface-panel-elevated"
+                  style={{ ["--card-accent" as string]: accent } as React.CSSProperties}
+                  data-sc-spotlight
+                  onClick={() => setSelectedId(project.id)}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Inspect case study ${project.name}`}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedId(project.id);
+                    }
+                  }}
+                >
+                  <div className="proj-bento-card__visual">
+                    <ProjectSchematic id={project.id} accent={accent} />
+                    <div className="proj-bento-card__badges">
+                      <span
+                        className="proj-bento-badge"
+                        style={{ color: accent }}
+                      >
+                        {project.category}
+                      </span>
+                      {project.country ? (
+                        <span className="proj-bento-badge is-muted">
+                          {project.country}
+                        </span>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  <div className="proj-bento-card__content">
+                    <div className="proj-bento-card__meta">
+                      <span>{project.time}</span>
+                      <span>Team: {project.size}</span>
+                    </div>
+
+                    <h3 className="proj-bento-card__title">{project.name}</h3>
+                    <p className="proj-bento-card__desc">{project.business}</p>
+
+                    <div className="proj-bento-card__techs">
+                      {project.technologies.map((tech) => (
+                        <span key={tech} className="project-tech-chip">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="proj-bento-card__foot">
+                      <span className="proj-bento-card__role">
+                        {project.role}
+                      </span>
+                      <div className="proj-bento-card__actions">
+                        {project.link ? (
+                          <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-visit-link"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <span>Live</span>
+                            <span aria-hidden="true">↗</span>
+                          </a>
+                        ) : null}
+                        <span
+                          className="project-detail-cue"
+                          style={{ color: accent }}
+                        >
+                          Case Study →
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
+
+      {/* =====================================================================
+          SECTION 3: COMPLETE CHRONOLOGICAL TIMELINE LEDGER + SLIDING FILTER
+         ===================================================================== */}
+      <section className="proj-ledger-section">
+        <div className="proj-ledger-head">
+          <div>
+            <p className="sc-label">Chronological Index</p>
+            <h2 className="sc-display sc-display--md mt-1">
+              Complete Delivery Archive
+            </h2>
+          </div>
+
+          <div
+            className="proj-filter-dock"
+            role="tablist"
+            aria-label="Filter projects by category"
+            style={
+              { ["--filter-accent" as string]: activeAccent } as React.CSSProperties
+            }
+          >
+            <span
+              className={`proj-filter-slider ${pillPos.ready ? "is-ready" : ""}`}
+              style={{
+                transform: `translate3d(${pillPos.left}px, 0, 0)`,
+                width: `${pillPos.width}px`,
               }}
-              whileInView={{
-                opacity: 1,
-                x: 0,
-                scale: 1,
-              }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{
-                duration: 0.6,
-                delay: index * 0.08,
-                ease: [0.25, 0.46, 0.45, 0.94],
-              }}
-              span={24}
-              onClick={() => setProjectSelected(i)}
-            >
-              <div className="list-project-card relative">
-                {i?.link ? (
-                  <a
-                    href={i?.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="list-project-card__view"
-                  >
-                    <Button
-                      type="primary"
-                      size="small"
-                      onClick={(e) => {
-                        e?.stopPropagation?.();
-                      }}
+              aria-hidden="true"
+            />
+            {CATEGORY_META.map((cat, idx) => {
+              const count =
+                cat.id === "All"
+                  ? LIST_PROJECTS.length
+                  : LIST_PROJECTS.filter((p) => p.category === cat.id).length;
+              const active = selectedCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  ref={(node) => {
+                    filterBtnRefs.current[idx] = node;
+                  }}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => handleCategoryClick(cat.id)}
+                  className={`proj-filter-tab ${active ? "is-active" : ""}`}
+                >
+                  <span>{cat.id === "All" ? "All" : cat.label}</span>
+                  <span className="proj-filter-tab__count sc-nums">
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="projects-timeline-wrap">
+          {filteredProjects.map((project, index) => {
+            const accent = getCategoryAccent(project.category);
+            const year = extractYear(project.time);
+            const prevYear =
+              index > 0 ? extractYear(filteredProjects[index - 1].time) : null;
+            const showYearMarker = year !== prevYear;
+
+            return (
+              <div key={project.id} className="proj-timeline-entry">
+                <div className="proj-timeline-rail" aria-hidden="true">
+                  {showYearMarker ? (
+                    <span className="proj-timeline-year sc-nums">{year}</span>
+                  ) : (
+                    <span className="proj-timeline-dot" />
+                  )}
+                </div>
+
+                <article
+                  className="project-row surface-panel reveal-up"
+                  style={
+                    {
+                      ["--delay" as string]: `${Math.min(index * 35, 240)}ms`,
+                      ["--row-accent" as string]: accent,
+                    } as React.CSSProperties
+                  }
+                  data-sc-spotlight
+                  onClick={() => setSelectedId(project.id)}
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`Inspect details for ${project.name}`}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedId(project.id);
+                    }
+                  }}
+                >
+                  <div className="project-row__meta">
+                    <span className="project-row__index sc-nums">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="project-row__time">{project.time}</span>
+                    <span
+                      className="project-row__category"
+                      style={{ color: accent }}
                     >
-                      Visit
-                    </Button>
-                  </a>
-                ) : null}
-                <div className="project-card-header">
-                  <div className="project-card-badge">{i.role}</div>
-                </div>
-                <div className="project-card-content">
-                  <div className="list-project-card__title">{i.name}</div>
-                  <div className="project-card-business">{i.business}</div>
-                  <div className="project-card-meta">
-                    <span className="team-size">Team: {i.size}</span>
+                      {project.category}
+                    </span>
                   </div>
-                </div>
-                <div className="project-card-hover-overlay">
-                  <div className="hover-content">
-                    <span className="view-detail-text">View Details</span>
-                    <div className="hover-meta">Click to see more info</div>
+
+                  <div className="project-row__body">
+                    <div className="project-row__title-bar">
+                      <h3 className="project-row__title">{project.name}</h3>
+                      {project.country ? (
+                        <span className="project-row__country">
+                          {project.country}
+                        </span>
+                      ) : null}
+                    </div>
+
+                    <p className="project-row__desc">{project.business}</p>
+
+                    <div className="project-row__tags">
+                      {project.technologies.map((tech) => (
+                        <span key={tech} className="project-tech-chip">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
+
+                  <div className="project-row__side">
+                    <div className="project-row__role-group">
+                      <span className="project-row__role">{project.role}</span>
+                      <span className="project-row__team">
+                        Team: {project.size}
+                      </span>
+                    </div>
+
+                    <div className="project-row__actions">
+                      {project.link ? (
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-visit-link"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <span>Visit</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      ) : null}
+
+                      <span
+                        className="project-detail-cue"
+                        style={{ color: accent }}
+                      >
+                        Inspect →
+                      </span>
+                    </div>
+                  </div>
+                </article>
               </div>
-            </ColMotion>
-          ),
-        }))}
-      />
+            );
+          })}
+        </div>
+      </section>
 
       <ModalDetail
         isOpen={Boolean(projectSelected)}
         projectSelected={projectSelected}
-        onClose={() => setProjectSelected(undefined)}
+        onClose={() => setSelectedId(null)}
+        onPrev={() => handleStepModal(-1)}
+        onNext={() => handleStepModal(1)}
       />
     </div>
   );

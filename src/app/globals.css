@@ -1,80 +1,144 @@
-@import "@themes/light.css";
+@import "../styles/scrollcraft.css";
 @import "@themes/dark.css";
-@import "@themes/custom.css";
+@import "@themes/light.css";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-* {
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-
-  /* Track */
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  /* Handle */
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-primary);
-    border-radius: 4px;
-  }
-
-  /* Handle on hover */
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-primary);
-  }
-}
-
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --sc-font-display: var(--font-display), "Instrument Sans", system-ui, sans-serif;
+  --sc-font-text: var(--font-text), "Plus Jakarta Sans", system-ui, sans-serif;
+  --sc-font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+html {
+  background-color: var(--sc-canvas);
+  color: var(--sc-ink);
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
 }
 
 body {
-  color: var(--color-typography);
-  background-color: var(--color-wrap);
-  cursor: none;
-  height: 100vh;
-  overflow-x: hidden;
-  overflow-y: auto;
-  font-family: "Roboto", sans-serif !important;
+  min-height: 100vh;
+  background-color: var(--sc-canvas);
+  color: var(--sc-ink);
+  font-family: var(--sc-font-text);
+  overflow-x: clip;
+  cursor: auto;
+  transition: background-color 240ms var(--sc-ease-out), color 240ms var(--sc-ease-out);
 }
 
-body:hover #custom-cursor {
-  opacity: 1;
+/* Light-on-dark optical compensation (taste.md) */
+html[data-theme="dark"] body {
+  letter-spacing: 0.005em;
+  line-height: 1.65;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* Editorial architectural utilities */
+.surface-panel {
+  background-color: var(--sc-surface);
+  border: 1px solid var(--sc-hairline);
+  box-shadow: var(--sc-edge), var(--sc-e1);
+}
+
+.surface-panel-elevated {
+  background-color: var(--sc-surface);
+  border: 1px solid var(--sc-hairline);
+  box-shadow: var(--sc-edge), var(--sc-e2);
+}
+
+.hairline-t {
+  border-top: 1px solid var(--sc-hairline);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--sc-hairline);
+}
+
+.cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.8rem 1.45rem;
+  border-radius: var(--sc-r-pill);
+  background-color: var(--sc-accent);
+  color: var(--sc-accent-ink);
+  font-family: var(--sc-font-display);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 150ms var(--sc-ease-out), opacity 150ms var(--sc-ease-out), box-shadow 180ms var(--sc-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta-primary:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: var(--sc-e2);
   }
 }
 
-
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  overflow: hidden;
+.cta-primary:active {
+  transform: scale(0.97);
 }
 
-.slick-dots {
-  button {
-    &::before {
-      color: var(--color-typography) !important;
-    }
+.cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: var(--sc-r-pill);
+  background-color: var(--sc-surface);
+  color: var(--sc-ink);
+  font-family: var(--sc-font-display);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  border: 1px solid var(--sc-hairline-strong);
+  box-shadow: var(--sc-edge);
+  cursor: pointer;
+  transition: transform 150ms var(--sc-ease-out), border-color 160ms var(--sc-ease-out), background-color 160ms var(--sc-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta-secondary:hover {
+    border-color: var(--sc-accent);
+    background-color: var(--sc-surface-2);
+    transform: translateY(-1px);
   }
+}
+
+.cta-secondary:active {
+  transform: scale(0.97);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sc-hairline-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sc-accent);
 }

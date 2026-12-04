@@ -1,158 +1,273 @@
 "use client";
 
-import { blurImgBase64 } from "@/assest/image/blur-img";
 import avatarUrl from "@/assest/image/jpg/avatar.jpg";
-import arrowRight from "@/assest/image/svg/arrow-right.svg";
-import { Button } from "@/components";
+import type { LensMode } from "@/components/three/OpticalLensScene";
 import { ROUTES } from "@/constants";
-import { bounce, fade, moveLeft, moveUp } from "@/styles/effects";
-import { Col, Row } from "antd";
-import { motion } from "framer-motion";
+import { LIST_PROJECTS } from "@/data";
+import { useScrollCraft } from "@/lib/useScrollCraft";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { OverlayLoading } from "..";
+import Link from "next/link";
+import { useRef, useState } from "react";
 import "./styles.css";
 
+const OpticalLensScene = dynamic(
+  () => import("@/components/three/OpticalLensScene"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="optical-loading" aria-hidden="true">
+        <div className="optical-loading__ring" />
+      </div>
+    ),
+  },
+);
+
+const FEATURED_PROJECTS = LIST_PROJECTS.filter((p) => p.featured).slice(0, 3);
+
+const LENS_MODES: {
+  id: LensMode;
+  fStop: string;
+  label: string;
+  accent: string;
+  headline: string;
+  caption: string;
+}[] = [
+  {
+    id: "ai",
+    fStop: "f/1.4",
+    label: "AI Systems",
+    accent: "#38bdf8",
+    headline: "Wide-open LLM & Agent Pipelines",
+    caption:
+      "LangGraph retrieval, SharePoint enterprise wikis, and solo AI products like luyenviet.io.",
+  },
+  {
+    id: "fullstack",
+    fStop: "f/4.0",
+    label: "Full-Stack",
+    accent: "#34d399",
+    headline: "Balanced Architecture at Scale",
+    caption:
+      "Next.js, React, Node.js, PostgreSQL & Redis powering 20,000+ active users reliably.",
+  },
+  {
+    id: "creative",
+    fStop: "f/8.0",
+    label: "Creative Craft",
+    accent: "#f59e0b",
+    headline: "Razor-Sharp Visual Storytelling",
+    caption:
+      "Photography, video editing, and technical storytelling on YouTube @KhungLongAnCo.",
+  },
+];
+
 export const Intro: React.FC = () => {
-  const router = useRouter();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [lensMode, setLensMode] = useState<LensMode>("ai");
+  useScrollCraft(rootRef, []);
+
+  const currentLens =
+    LENS_MODES.find((m) => m.id === lensMode) || LENS_MODES[0];
 
   return (
-    <motion.section
-      whileInView="visible"
-      viewport={{ once: true }}
-      transition={{
-        delay: 0.8,
-        delayChildren: 0.2,
-        staggerChildren: 0.1,
-      }}
-    >
-      <OverlayLoading key={`home-overlay`} />
-      <div className="color-block" />
+    <div ref={rootRef} className="home-root">
+      {/* Interactive 3D Optical Hero */}
+      <section className="home-hero sc-wrap">
+        <div className="home-hero__grid">
+          <div className="home-hero__copy">
+            <div
+              className="home-status reveal-up"
+              style={{ ["--delay" as string]: "60ms" }}
+            >
+              <span
+                className="home-status__dot"
+                style={{ backgroundColor: currentLens.accent }}
+                aria-hidden="true"
+              />
+              <span>Senior Full-Stack &amp; AI Engineer · Hanoi</span>
+            </div>
 
-      <Row>
-        <Col xs={24} lg={10} className="lg:pl-16">
-          <motion.div
-            {...bounce}
-            transition={{ delay: 0.8 }}
-            className="flex items-center h-full"
-          >
-            <Image
-              className="avatar"
-              priority
-              src={avatarUrl}
-              alt="avatar svg"
-              placeholder="blur"
-              blurDataURL={blurImgBase64}
-            />
-          </motion.div>
-        </Col>
-        <Col xs={24} lg={14}>
-          <div className="intro-description">
-            <div className="content">
-              <motion.h1 {...moveUp} className="text-primary">
-                {`I'M LUAN (LEVI)`}
-                <br /> WEB DEVELOPER
-              </motion.h1>
-              <motion.p {...moveLeft}>
-                Hi, I’m Luan (Levi), a Senior Web Developer with over 6 years of
-                experience, specializing in Full-Stack Development since 2019.
-                I’m passionate about building high-quality, user-focused
-                software that improves people’s lives.
-              </motion.p>
-              <motion.div
-                {...fade}
-                className="flex items-center justify-center flex-wrap mt-4 gap-4"
-              >
-                {/* <motion.div {...fade}>
-                  <a
-                    href="https://luan-blog-2025.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
+            <h1
+              className="sc-display home-hero__title reveal-up"
+              style={{ ["--delay" as string]: "140ms" }}
+            >
+              I&apos;m <span className="home-hero__accent">Luan</span> (Levi),
+              <br />
+              Web &amp; AI Builder.
+            </h1>
+
+            <p
+              className="home-hero__lede reveal-up"
+              style={{ ["--delay" as string]: "220ms" }}
+            >
+              Over 6 years crafting production full-stack software and applied
+              AI systems since 2019. Engineering enterprise platforms at FPT
+              Software AI Center and independent products like Luyện Viết Cùng AI.
+            </p>
+
+            {/* Interactive 3D Aperture Mode Dial */}
+            <div
+              className="home-lens-dial reveal-up"
+              style={{ ["--delay" as string]: "280ms" }}
+              role="tablist"
+              aria-label="Optical lens focus mode"
+            >
+              {LENS_MODES.map((item) => {
+                const active = item.id === lensMode;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setLensMode(item.id)}
+                    className={`home-lens-btn ${active ? "is-active" : ""}`}
+                    style={
+                      active
+                        ? ({ ["--lens-accent" as string]: item.accent } as React.CSSProperties)
+                        : undefined
+                    }
                   >
-                    <Button
-                      buttonProps={{
-                        className: "more-btn",
-                      }}
-                      afterFix={
-                        <Image
-                          className="arrowRight"
-                          priority
-                          src={arrowRight}
-                          alt="arrowRight svg"
-                        />
-                      }
-                    >
-                      Visit My Blog
-                    </Button>
-                  </a>
-                </motion.div> */}
-                <Button
-                  buttonProps={{
-                    className: "more-btn",
-                    onClick: () => router.push(ROUTES.ABOUT),
-                  }}
-                  afterFix={
-                    <Image
-                      className="arrowRight"
-                      priority
-                      src={arrowRight}
-                      alt="arrowRight svg"
-                    />
-                  }
+                    <span className="home-lens-btn__fstop">{item.fStop}</span>
+                    <span className="home-lens-btn__label">{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div
+              className="home-hero__actions reveal-up"
+              style={{ ["--delay" as string]: "340ms" }}
+            >
+              <Link href={ROUTES.ABOUT} className="cta-primary">
+                <span>Explore Interactive Story</span>
+                <svg
+                  className="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
                 >
-                  More About Me
-                </Button>
-                <motion.div {...fade}>
-                  <a
-                    href="https://www.youtube.com/@KhungLongAnCo2000"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Button
-                      buttonProps={{
-                        className: "youtube-btn",
-                      }}
-                      afterFix={
-                        <Image
-                          className="arrowRight"
-                          priority
-                          src={arrowRight}
-                          alt="arrowRight svg"
-                        />
-                      }
-                    >
-                      YouTube Channel
-                    </Button>
-                  </a>
-                </motion.div>
-                <motion.div {...fade}>
-                  <a
-                    href="https://luyenviet.io"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Button
-                      buttonProps={{
-                        className: "more-btn",
-                      }}
-                      afterFix={
-                        <Image
-                          className="arrowRight"
-                          priority
-                          src={arrowRight}
-                          alt="arrowRight svg"
-                        />
-                      }
-                    >
-                      Luyện Viết Cùng AI
-                    </Button>
-                  </a>
-                </motion.div>
-              </motion.div>
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </Link>
+
+              <a
+                href="https://luyenviet.io"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cta-secondary"
+              >
+                <span>Luyện Viết Cùng AI ↗</span>
+              </a>
+
+              <a
+                href="https://www.youtube.com/@KhungLongAnCo2000"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cta-secondary"
+              >
+                <span>YouTube</span>
+              </a>
             </div>
           </div>
-        </Col>
-      </Row>
-    </motion.section>
+
+          {/* Right Stage: Live Three.js 3D Mechanical Aperture Lens + Portrait Chip */}
+          <div
+            className="home-hero__stage reveal-scale"
+            style={{ ["--delay" as string]: "180ms" }}
+          >
+            <div className="home-3d-shell surface-panel-elevated">
+              <div className="home-3d-hud-top">
+                <span className="home-3d-hud-tag">
+                  OPTICAL CORE · {currentLens.fStop}
+                </span>
+                <span
+                  className="home-3d-hud-mode"
+                  style={{ color: currentLens.accent }}
+                >
+                  {currentLens.label.toUpperCase()}
+                </span>
+              </div>
+
+              <div className="home-3d-canvas-wrap">
+                <OpticalLensScene mode={lensMode} />
+              </div>
+
+              <div className="home-3d-hud-bottom">
+                <div className="home-3d-portrait-chip">
+                  <Image
+                    src={avatarUrl}
+                    alt="Nguyen Van Luan portrait"
+                    width={44}
+                    height={44}
+                    priority
+                    className="home-3d-portrait-thumb"
+                  />
+                  <div>
+                    <p className="home-3d-focus-title">{currentLens.headline}</p>
+                    <p className="home-3d-focus-sub">{currentLens.caption}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Selected Recent Work Strip */}
+      <section className="home-selected sc-wrap" data-sc-in data-sc-stagger="60">
+        <div className="home-selected__head">
+          <div>
+            <p className="sc-label">Selected Work</p>
+            <h2 className="sc-display sc-display--md mt-2">
+              Recent AI &amp; full-stack launches
+            </h2>
+          </div>
+          <Link href={ROUTES.PROJECT} className="home-text-link">
+            <span>All 15 projects</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+
+        <div className="home-selected__grid">
+          {FEATURED_PROJECTS.map((project) => (
+            <article
+              key={project.id}
+              className="home-work-item surface-panel"
+              data-sc-spotlight
+            >
+              <div className="home-work-item__top">
+                <span className="home-work-item__time">{project.time}</span>
+                <span className="home-work-item__cat">{project.category}</span>
+              </div>
+              <h3 className="home-work-item__title">{project.name}</h3>
+              <p className="home-work-item__desc">{project.business}</p>
+              <div className="home-work-item__footer">
+                <span className="home-work-item__role">{project.role}</span>
+                {project.link ? (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="home-work-item__visit"
+                  >
+                    Visit ↗
+                  </a>
+                ) : (
+                  <Link href={ROUTES.PROJECT} className="home-work-item__visit">
+                    Details →
+                  </Link>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
   );
 };
