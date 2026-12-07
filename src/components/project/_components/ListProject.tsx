@@ -193,7 +193,7 @@ export const ListProject = ({ onFilterChange }: ListProjectProps) => {
             className="sc-body proj-hero__sub reveal-up"
             style={{ ["--delay" as string]: "180ms" }}
           >
-            15 documented engagements across enterprise AI platforms, solo SaaS
+            {LIST_PROJECTS.length} documented engagements across enterprise AI platforms, solo SaaS
             launches, and high-traffic global marketplaces.
           </p>
         </div>

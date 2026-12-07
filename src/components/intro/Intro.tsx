@@ -229,7 +229,7 @@ export const Intro: React.FC = () => {
             </h2>
           </div>
           <Link href={ROUTES.PROJECT} className="home-text-link">
-            <span>All 15 projects</span>
+            <span>All {LIST_PROJECTS.length} projects</span>
             <span aria-hidden="true">→</span>
           </Link>
         </div>

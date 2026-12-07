@@ -17,6 +17,23 @@ export interface ProjectItem {
 
 export const LIST_PROJECTS: ProjectItem[] = [
   {
+    id: "music-talent",
+    name: "Music Talent",
+    category: "Front-End",
+    business:
+      "An interactive guitar self-learning web platform for Vietnamese beginners featuring a 16-week structured roadmap, interactive SVG chord diagrams with Web Audio playback, music theory fretboard explorer, song library, and practice tools.",
+    responsibilities: [
+      "Designed and built the 12-lesson curriculum, interactive music theory guide, 16-chord SVG library, and practice songbook in Astro",
+      "Implemented browser-native Web Audio API synthesis for chord playback, metronome, 6-string tuner, and localStorage progress tracking",
+      "Set up automated static builds and GitHub Pages deployment with GitHub Actions",
+    ],
+    technologies: ["Astro", "TypeScript", "Web Audio API", "SVG", "GitHub Pages"],
+    size: "Solo",
+    role: "Owner & Front-End",
+    time: "DEC 2026",
+    link: "https://luan1982000.github.io/music-talent/",
+  },
+  {
     id: "pas-brain-ai",
     name: "PAS Brain AI",
     category: "AI & LLM",
