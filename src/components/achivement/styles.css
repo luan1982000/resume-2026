@@ -24,13 +24,14 @@
 }
 
 .ach-hero__eyebrow {
-  color: #fbbf24;
+  color: var(--sc-cyber-cyan);
   margin-bottom: 0.75rem;
 }
 
 .ach-hero__title {
   margin: 0;
   color: var(--sc-ink);
+  text-transform: uppercase;
 }
 
 .ach-hero__sub {
@@ -46,32 +47,29 @@
 
 .ach-issuer-card {
   text-align: left;
-  border-radius: var(--sc-r-md);
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
   padding: 1rem 1.15rem;
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
   cursor: pointer;
-  transition: transform 180ms var(--sc-ease-out),
-    border-color 200ms var(--sc-ease-out),
-    box-shadow 200ms var(--sc-ease-out);
+  transition: transform 140ms var(--sc-ease-out),
+    border-color 160ms var(--sc-ease-out),
+    background-color 160ms var(--sc-ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .ach-issuer-card:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in oklab, var(--issuer-accent) 55%, transparent);
+    transform: translate(-2px, -2px);
+    border-color: var(--issuer-accent);
   }
 }
 
 .ach-issuer-card.is-selected {
   border-color: var(--issuer-accent);
-  background: linear-gradient(
-    145deg,
-    color-mix(in oklab, var(--issuer-accent) 14%, var(--sc-surface)) 0%,
-    var(--sc-surface) 100%
-  );
-  box-shadow: 0 8px 24px -10px color-mix(in oklab, var(--issuer-accent) 45%, transparent);
+  border-left: 3px solid var(--issuer-accent);
+  background-color: color-mix(in oklab, var(--issuer-accent) 12%, var(--sc-surface));
 }
 
 .ach-issuer-card__top {
@@ -84,8 +82,8 @@
 .ach-issuer-card__dot {
   width: 8px;
   height: 8px;
-  border-radius: 999px;
-  box-shadow: 0 0 10px currentColor;
+  border-radius: 0;
+  box-shadow: 0 0 8px currentColor;
 }
 
 .ach-issuer-card__count {
@@ -113,19 +111,27 @@
    Flagship Interactive Spotlight Pedestal
    ============================================================================ */
 .ach-spotlight {
-  border-radius: var(--sc-r-lg);
+  border-radius: 0;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 22px) 0,
+    100% 22px,
+    100% 100%,
+    22px 100%,
+    0 calc(100% - 22px)
+  );
   padding: clamp(1.25rem, 3vw, 2.25rem);
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.95fr);
   gap: clamp(1.5rem, 3.5vw, 2.75rem);
   align-items: center;
   overflow: hidden;
-  background: radial-gradient(
-    circle at 18% 25%,
-    color-mix(in oklab, var(--spot-accent, var(--sc-accent)) 12%, var(--sc-surface)) 0%,
-    var(--sc-surface) 64%
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--spot-accent, var(--sc-accent)) 9%, var(--sc-surface)) 0%,
+    var(--sc-surface) 58%
   );
-  transition: background 360ms var(--sc-ease-out);
+  transition: background 280ms var(--sc-ease-out);
 }
 
 @media (max-width: 980px) {
@@ -318,8 +324,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 2px;
-  padding: 5px;
-  border-radius: 999px;
+  padding: 4px;
+  border-radius: 0;
   background-color: var(--sc-surface);
   border: 1px solid var(--sc-hairline-strong);
   box-shadow: var(--sc-edge);
@@ -328,21 +334,21 @@
 
 .ach-filter-slider {
   position: absolute;
-  top: 5px;
-  bottom: 5px;
+  top: 4px;
+  bottom: 4px;
   left: 0;
-  border-radius: 999px;
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
   pointer-events: none;
   z-index: 0;
   opacity: 0;
   background: color-mix(in oklab, var(--filter-accent) 18%, var(--sc-surface-2));
-  border: 1px solid color-mix(in oklab, var(--filter-accent) 48%, transparent);
-  box-shadow: 0 4px 16px -6px color-mix(in oklab, var(--filter-accent) 50%, transparent);
+  border: 1px solid var(--filter-accent);
   transition:
-    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    background 300ms ease,
-    border-color 300ms ease;
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 220ms ease,
+    border-color 220ms ease;
 }
 
 .ach-filter-slider.is-ready {
@@ -351,7 +357,7 @@
 
 @media (max-width: 680px) {
   .ach-filter-dock {
-    border-radius: var(--sc-r-lg);
+    border-radius: 0;
   }
   .ach-filter-slider {
     display: none;
@@ -365,15 +371,17 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.45rem 0.92rem;
-  border-radius: 999px;
+  border-radius: 0;
   border: 0;
   background: transparent;
   color: var(--sc-ink-soft);
   font-family: var(--sc-font-display);
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: color 200ms ease;
+  transition: color 180ms ease;
 }
 
 .ach-filter-tab:hover,
@@ -409,16 +417,17 @@
 
 .ach-card {
   text-align: left;
-  border-radius: var(--sc-r-lg);
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
   overflow: hidden;
   padding: 0;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms var(--sc-ease-out),
-    box-shadow 220ms var(--sc-ease-out);
+    transform 150ms var(--sc-ease-out),
+    border-color 160ms var(--sc-ease-out),
+    box-shadow 160ms var(--sc-ease-out);
 }
 
 @media (min-width: 1025px) {
@@ -520,8 +529,8 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.24rem 0.7rem;
-  border-radius: 999px;
-  border: 1px solid rgba(22, 24, 26, 0.65);
+  border-radius: 0;
+  border: 1px solid rgba(22, 24, 26, 0.75);
   font-family: var(--sc-font-mono);
   font-size: 0.6rem;
   font-weight: 600;
@@ -531,9 +540,9 @@
 .ach-plaque__check {
   width: 13px;
   height: 13px;
-  border-radius: 999px;
+  border-radius: 0;
   background-color: #ffffff;
-  border: 1px solid rgba(22, 24, 26, 0.65);
+  border: 1px solid rgba(22, 24, 26, 0.75);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -644,7 +653,15 @@
 .ach-lightbox__panel {
   width: min(1000px, 100%);
   max-height: 92vh;
-  border-radius: var(--sc-r-lg);
+  border-radius: 0;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 20px) 0,
+    100% 20px,
+    100% 100%,
+    20px 100%,
+    0 calc(100% - 20px)
+  );
   overflow: hidden;
   display: flex;
   flex-direction: column;

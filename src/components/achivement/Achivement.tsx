@@ -75,7 +75,7 @@ const CREDENTIALS: CredentialItem[] = [
     date: "Sep 25, 2025",
     summary:
       "FPT Software LevelUp certification recognizing mastery of AI-assisted architecture, code generation, and enterprise engineering workflows.",
-    accent: "#38bdf8",
+    accent: "#fcee0a",
     image: certiAiEnDev,
     flagship: true,
   },
@@ -111,7 +111,7 @@ const CREDENTIALS: CredentialItem[] = [
     date: "Dec 05, 2025",
     summary:
       "AI-augmented specification analysis, product discovery, and technical requirement modeling.",
-    accent: "#38bdf8",
+    accent: "#fcee0a",
     image: certiAiEnBa,
   },
   {
@@ -217,11 +217,11 @@ const ISSUER_META: {
   accent: string;
   tag: string;
 }[] = [
-  { id: "All", label: "All Credentials", accent: "#fbbf24", tag: "Archive" },
-  { id: "Anthropic", label: "Anthropic", accent: "#a5b4fc", tag: "Claude & MCP" },
+  { id: "All", label: "All Credentials", accent: "#fcee0a", tag: "Archive" },
+  { id: "Anthropic", label: "Anthropic", accent: "#00f0ff", tag: "Claude & MCP" },
   { id: "NVIDIA", label: "NVIDIA", accent: "#76b900", tag: "Edge & Video AI" },
-  { id: "FPT Software", label: "FPT Software", accent: "#38bdf8", tag: "AI Center" },
-  { id: "VMO-Group", label: "VMO-Group", accent: "#f59e0b", tag: "Merit Awards" },
+  { id: "FPT Software", label: "FPT Software", accent: "#fcee0a", tag: "AI Center" },
+  { id: "VMO-Group", label: "VMO-Group", accent: "#ff2a6d", tag: "Merit Awards" },
 ];
 
 const FLAGSHIP_ITEMS = CREDENTIALS.filter((c) => c.flagship);
@@ -272,7 +272,7 @@ export const Achievement = () => {
     0,
     ISSUER_META.findIndex((m) => m.id === issuer),
   );
-  const activeFilterAccent = ISSUER_META[activeFilterIdx]?.accent || "#fbbf24";
+  const activeFilterAccent = ISSUER_META[activeFilterIdx]?.accent || "#fcee0a";
 
   const spotlightItem = FLAGSHIP_ITEMS[spotlightIdx] || FLAGSHIP_ITEMS[0];
 
@@ -351,8 +351,7 @@ export const Achievement = () => {
               className="sc-display sc-display--lg ach-hero__title reveal-up"
               style={{ ["--delay" as string]: "110ms" }}
             >
-              Honors, AI <span className="text-primary">Certifications</span> &amp;
-              Awards.
+              Honors, AI Certifications &amp; Awards
             </h1>
             <p
               className="sc-body ach-hero__sub reveal-up"

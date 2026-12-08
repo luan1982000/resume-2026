@@ -1,18 +1,40 @@
 .page-title {
-  padding-top: clamp(6.5rem, 11vw, 8.5rem);
-  padding-bottom: clamp(2.25rem, 4vw, 3.5rem);
-  border-bottom: 1px solid var(--sc-hairline);
-  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  position: relative;
+  padding-top: clamp(6.5rem, 11vw, 8.25rem);
+  padding-bottom: clamp(2rem, 3.8vw, 3rem);
+  border-bottom: 1px solid var(--sc-hairline-strong);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.page-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 96px;
+  height: 3px;
+  background-color: var(--sc-accent);
 }
 
 .page-title__eyebrow {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.7rem;
+  color: var(--sc-cyber-cyan);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.page-title__eyebrow::before {
+  content: "//";
   color: var(--sc-accent);
+  font-weight: 700;
 }
 
 .page-title__heading {
   margin: 0;
   color: var(--sc-ink);
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
 }
 
 .page-title__subtitle {

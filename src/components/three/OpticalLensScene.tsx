@@ -17,20 +17,20 @@ const MODE_CONFIG: Record<
 > = {
   ai: {
     aperture: 0.92,
-    color: 0x38bdf8,
-    secondary: 0x818cf8,
+    color: 0xfcee0a,
+    secondary: 0x00f0ff,
     barrelSpin: 0.0,
   },
   fullstack: {
     aperture: 0.52,
-    color: 0x34d399,
-    secondary: 0x38bdf8,
+    color: 0x00f0ff,
+    secondary: 0xff2a6d,
     barrelSpin: 0.65,
   },
   creative: {
     aperture: 0.22,
-    color: 0xf59e0b,
-    secondary: 0x38bdf8,
+    color: 0xff2a6d,
+    secondary: 0xfcee0a,
     barrelSpin: 1.35,
   },
 };
@@ -87,11 +87,11 @@ export function OpticalLensScene({ mode, className = "" }: OpticalLensSceneProps
     keyLight.position.set(4.5, 5.5, 6);
     scene.add(keyLight);
 
-    const accentLight = new THREE.PointLight(0x38bdf8, 18, 16, 1.5);
+    const accentLight = new THREE.PointLight(0xfcee0a, 18, 16, 1.5);
     accentLight.position.set(-3.4, 2.2, 3.6);
     scene.add(accentLight);
 
-    const rimLight = new THREE.PointLight(0x818cf8, 12, 16, 1.6);
+    const rimLight = new THREE.PointLight(0x00f0ff, 14, 16, 1.6);
     rimLight.position.set(3.8, -2.8, 2.5);
     scene.add(rimLight);
 
@@ -126,8 +126,8 @@ export function OpticalLensScene({ mode, className = "" }: OpticalLensSceneProps
     });
 
     const accentRingMat = new THREE.MeshStandardMaterial({
-      color: 0x38bdf8,
-      emissive: 0x38bdf8,
+      color: 0xfcee0a,
+      emissive: 0xfcee0a,
       emissiveIntensity: 1.4,
       metalness: 0.4,
       roughness: 0.2,
@@ -149,27 +149,27 @@ export function OpticalLensScene({ mode, className = "" }: OpticalLensSceneProps
     });
 
     const corePrismMat = new THREE.MeshPhysicalMaterial({
-      color: 0x38bdf8,
-      emissive: 0x0c4a6e,
-      emissiveIntensity: 0.7,
-      metalness: 0.15,
+      color: 0xfcee0a,
+      emissive: 0x00f0ff,
+      emissiveIntensity: 0.55,
+      metalness: 0.25,
       roughness: 0.08,
       clearcoat: 1.0,
       iridescence: 1.0,
     });
 
-    // 1. Outer Machined Lens Barrel
+    // 1. Outer Machined Angular Octagonal Cyber Lens Housing
     const outerBarrel = new THREE.Mesh(
-      new THREE.CylinderGeometry(2.05, 2.18, 1.45, 72, 1, true),
+      new THREE.CylinderGeometry(2.05, 2.18, 1.45, 12, 1, true),
       anodizedMat,
     );
     outerBarrel.rotation.x = Math.PI / 2;
     outerBarrel.position.z = -0.35;
     rig.add(outerBarrel);
 
-    // Front chamfered bezel ring
+    // Front chamfered angular bezel ring
     const frontBezel = new THREE.Mesh(
-      new THREE.TorusGeometry(2.02, 0.11, 24, 96),
+      new THREE.TorusGeometry(2.02, 0.11, 6, 12),
       anodizedMat,
     );
     frontBezel.position.z = 0.36;
@@ -177,7 +177,7 @@ export function OpticalLensScene({ mode, className = "" }: OpticalLensSceneProps
 
     // Thin chrome precision lip
     const chromeLip = new THREE.Mesh(
-      new THREE.TorusGeometry(1.9, 0.028, 16, 96),
+      new THREE.TorusGeometry(1.9, 0.028, 4, 12),
       chromeRingMat,
     );
     chromeLip.position.z = 0.42;
@@ -185,7 +185,7 @@ export function OpticalLensScene({ mode, className = "" }: OpticalLensSceneProps
 
     // Accent indicator ring (changes color smoothly with LensMode)
     const accentBand = new THREE.Mesh(
-      new THREE.TorusGeometry(2.12, 0.024, 16, 96),
+      new THREE.TorusGeometry(2.14, 0.026, 4, 12),
       accentRingMat,
     );
     accentBand.position.z = 0.06;
@@ -260,24 +260,24 @@ export function OpticalLensScene({ mode, className = "" }: OpticalLensSceneProps
     coreGroup.position.z = -0.68;
 
     const corePrism = new THREE.Mesh(
-      new THREE.OctahedronGeometry(0.68, 1),
+      new THREE.OctahedronGeometry(0.68, 0),
       corePrismMat,
     );
     coreGroup.add(corePrism);
 
     const coreWire = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(0.92, 1),
+      new THREE.IcosahedronGeometry(0.95, 0),
       new THREE.MeshBasicMaterial({
-        color: 0x38bdf8,
+        color: 0x00f0ff,
         wireframe: true,
         transparent: true,
-        opacity: 0.34,
+        opacity: 0.45,
       }),
     );
     coreGroup.add(coreWire);
 
     const innerHalo = new THREE.Mesh(
-      new THREE.TorusGeometry(1.18, 0.014, 12, 80),
+      new THREE.TorusGeometry(1.18, 0.016, 4, 8),
       accentRingMat,
     );
     coreGroup.add(innerHalo);
@@ -292,13 +292,13 @@ export function OpticalLensScene({ mode, className = "" }: OpticalLensSceneProps
     frontGlass.position.z = -1.78;
     rig.add(frontGlass);
 
-    // Subtle floating calibration orbit ring around barrel
+    // Subtle floating angular calibration orbit ring around barrel
     const orbitRing = new THREE.Mesh(
-      new THREE.TorusGeometry(2.58, 0.008, 12, 120),
+      new THREE.TorusGeometry(2.58, 0.012, 4, 8),
       new THREE.MeshBasicMaterial({
-        color: 0x94a3b8,
+        color: 0x00f0ff,
         transparent: true,
-        opacity: 0.25,
+        opacity: 0.34,
       }),
     );
     rig.add(orbitRing);

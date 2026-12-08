@@ -64,8 +64,11 @@
   --sc-gutter:  clamp(1.25rem, 5vw, 5.5rem);
   --sc-maxw:    82rem;
 
-  /* --- radius. Pick one scale for the page and hold it. ------------------- */
-  --sc-r-sm: 6px;  --sc-r-md: 12px;  --sc-r-lg: 20px;  --sc-r-pill: 999px;
+  /* --- radius. Razor-sharp cyberpunk geometry: zero rounded pills. -------- */
+  --sc-r-sm: 0px;  --sc-r-md: 0px;  --sc-r-lg: 0px;  --sc-r-pill: 0px;
+  --cyber-cut-sm: 8px;
+  --cyber-cut-md: 14px;
+  --cyber-cut-lg: 22px;
 
   /* --- elevation. Every shadow has an offset AND a soft blur, and is tinted
          to the canvas hue. A zero-offset coloured halo is decoration, not
@@ -122,8 +125,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 :root { caret-color: var(--sc-accent); accent-color: var(--sc-accent); }
 :focus-visible {
   outline: 2px solid var(--sc-accent);
-  outline-offset: 3px;
-  border-radius: var(--sc-r-sm);
+  outline-offset: 2px;
+  border-radius: 0;
 }
 :where(a) { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 @supports (scrollbar-color: auto) {
@@ -134,9 +137,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ----------------------------------------------------------- typography -- */
 .sc-display {
   font-family: var(--sc-font-display);
-  font-weight: 500;
-  line-height: var(--sc-leading-none);
-  letter-spacing: var(--sc-track-tight);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
   text-wrap: balance;
   margin: 0;
 }
@@ -156,9 +159,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sc-label {
   font-family: var(--sc-font-mono);
   font-size: var(--sc-t-xs);
-  letter-spacing: var(--sc-track-wide);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sc-ink-soft);
+  color: var(--sc-cyber-cyan, var(--sc-ink-soft));
 }
 
 /* ---------------------------------------------------------------- layout -- */

@@ -35,32 +35,35 @@ export const BuyMeCoffee = () => {
         eyebrow="Support My Independent Work"
         subtitle="If my open-source notes, YouTube videos, or tools like Luyện Viết Cùng AI helped you, a coffee keeps late-night shipping going."
       >
-        Buy me a <span className="text-primary">coffee</span>
+        Buy me a coffee
       </Title>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
         {CHANNELS.map((channel, idx) => (
           <article
             key={channel.id}
-            className="surface-panel-elevated rounded-[20px] p-7 sm:p-9 flex flex-col items-center text-center reveal-up"
-            style={{ ["--delay" as string]: `${160 + idx * 100}ms` }}
+            className="surface-panel-elevated cyber-chamfer p-7 sm:p-9 flex flex-col items-center text-center reveal-up"
+            style={{
+              ["--delay" as string]: `${160 + idx * 100}ms`,
+              borderLeft: "3px solid var(--sc-accent)",
+            }}
           >
             <div
-              className="w-14 h-14 rounded-2xl flex items-center justify-center font-bold text-base tracking-tight mb-5"
+              className="w-14 h-14 cyber-chamfer-sm flex items-center justify-center font-bold text-base tracking-widest mb-5"
               style={{
                 backgroundColor: channel.badgeBg,
                 color: channel.badgeText,
-                boxShadow: "var(--sc-e2)",
+                fontFamily: "var(--sc-font-mono)",
               }}
             >
               {channel.badge}
             </div>
 
             <h2
-              className="text-2xl font-semibold m-0"
+              className="text-2xl font-bold uppercase m-0"
               style={{
                 fontFamily: "var(--sc-font-display)",
-                letterSpacing: "-0.02em",
+                letterSpacing: "0.02em",
                 color: "var(--sc-ink)",
               }}
             >
@@ -75,8 +78,14 @@ export const BuyMeCoffee = () => {
             </p>
 
             {/* White quiet-zone frame guarantees instant camera QR scan in both dark & light modes */}
-            <div className="w-full max-w-[260px] aspect-square rounded-2xl bg-white p-3 shadow-lg">
-              <div className="relative w-full h-full rounded-xl overflow-hidden">
+            <div
+              className="w-full max-w-[260px] aspect-square bg-white p-3"
+              style={{
+                border: "2px solid var(--sc-cyber-cyan)",
+                boxShadow: "4px 4px 0 0 rgba(0, 240, 255, 0.22)",
+              }}
+            >
+              <div className="relative w-full h-full overflow-hidden">
                 <Image
                   src={channel.qr}
                   alt={channel.alt}

@@ -1,26 +1,30 @@
 :root,
 html[data-theme="dark"] {
-  --sc-canvas: #0b0d10;
-  --sc-surface: #13171d;
-  --sc-surface-2: #1a2029;
-  --sc-ink: #f2f4f7;
-  --sc-ink-soft: #96a0b0;
-  --sc-accent: #38bdf8;
-  --sc-accent-ink: #06131c;
-  --sc-hairline: rgba(242, 244, 247, 0.1);
-  --sc-hairline-strong: rgba(242, 244, 247, 0.2);
-  --sc-shadow-color: 220 45% 2%;
-  --sc-edge: inset 0 1px 0 rgba(242, 244, 247, 0.09);
-  --sc-glass: rgba(11, 13, 16, 0.78);
+  --sc-canvas: #06070a;
+  --sc-surface: #0c0f16;
+  --sc-surface-2: #131824;
+  --sc-ink: #eef2f6;
+  --sc-ink-soft: #8b97ab;
+  --sc-accent: #fcee0a;
+  --sc-accent-ink: #06070a;
+  --sc-cyber-cyan: #00f0ff;
+  --sc-cyber-red: #ff2a6d;
+  --sc-cyber-yellow: #fcee0a;
+  --sc-hairline: rgba(0, 240, 255, 0.14);
+  --sc-hairline-strong: rgba(0, 240, 255, 0.34);
+  --sc-grid-line: rgba(0, 240, 255, 0.045);
+  --sc-shadow-color: 225 60% 2%;
+  --sc-edge: inset 0 1px 0 rgba(0, 240, 255, 0.14);
+  --sc-glass: rgba(6, 7, 10, 0.9);
 
-  /* Legacy aliases mapped to the calibrated token system */
+  /* Legacy aliases mapped to the cyberpunk token system */
   --color-primary: var(--sc-accent);
-  --color-secondary: var(--sc-accent);
+  --color-secondary: var(--sc-cyber-cyan);
   --color-secondary2: var(--sc-ink-soft);
   --color-buttons: var(--sc-accent);
   --color-typography: var(--sc-ink);
   --color-typography2: var(--sc-ink-soft);
-  --color-success: #34d399;
-  --color-overlay: #13171d;
+  --color-success: #00f0ff;
+  --color-overlay: #0c0f16;
   --color-wrap: var(--sc-canvas);
 }

@@ -3,7 +3,7 @@
   backdrop-filter: blur(1.2px);
   -webkit-backdrop-filter: blur(1.2px);
   border: 1px solid rgba(0, 123, 167, 0.3);
-  border-radius: 8px;
+  border-radius: 0;
   padding: 8px 16px 16px 32px;
   h3 {
     display: inline-block;

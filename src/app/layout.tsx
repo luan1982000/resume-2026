@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Instrument_Sans,
+  Chakra_Petch,
+  IBM_Plex_Sans,
   JetBrains_Mono,
-  Plus_Jakarta_Sans,
 } from "next/font/google";
 import {
   DEFAULT_DESCRIPTION,
@@ -15,20 +15,22 @@ import {
 } from "@/lib/seo";
 import "./globals.css";
 
-const displayFont = Instrument_Sans({
-  subsets: ["latin"],
+const displayFont = Chakra_Petch({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-display",
   display: "swap",
 });
 
-const textFont = Plus_Jakarta_Sans({
+const textFont = IBM_Plex_Sans({
   subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-text",
   display: "swap",
 });
 
 const monoFont = JetBrains_Mono({
-  subsets: ["latin"],
+  subsets: ["latin", "vietnamese"],
   variable: "--font-mono",
   display: "swap",
 });
@@ -38,8 +40,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   colorScheme: "dark light",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#090c11" },
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#06070a" },
+    { media: "(prefers-color-scheme: light)", color: "#e9ecef" },
   ],
 };
 

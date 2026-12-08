@@ -67,11 +67,11 @@ export function NeuralCoreScene({
     keyLight.position.set(5, 6, 7);
     scene.add(keyLight);
 
-    const cyanLight = new THREE.PointLight(0x38bdf8, 22, 18, 1.4);
+    const cyanLight = new THREE.PointLight(0x00f0ff, 24, 18, 1.4);
     cyanLight.position.set(-4, 2.5, 4);
     scene.add(cyanLight);
 
-    const emeraldLight = new THREE.PointLight(0x34d399, 10, 16, 1.5);
+    const emeraldLight = new THREE.PointLight(0xfcee0a, 14, 16, 1.5);
     emeraldLight.position.set(4, -3, 3);
     scene.add(emeraldLight);
 
@@ -93,22 +93,22 @@ export function NeuralCoreScene({
     });
 
     const uiEdgeMat = new THREE.LineBasicMaterial({
-      color: 0x38bdf8,
+      color: 0x00f0ff,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.8,
     });
 
     const latticeCubeMat = new THREE.MeshStandardMaterial({
-      color: 0x16202e,
-      metalness: 0.88,
-      roughness: 0.22,
+      color: 0x111622,
+      metalness: 0.9,
+      roughness: 0.2,
     });
 
     const latticeAccentMat = new THREE.MeshStandardMaterial({
-      color: 0x38bdf8,
-      emissive: 0x0284c7,
-      emissiveIntensity: 0.9,
-      metalness: 0.65,
+      color: 0xfcee0a,
+      emissive: 0xc2b300,
+      emissiveIntensity: 0.85,
+      metalness: 0.6,
       roughness: 0.2,
     });
 
@@ -119,20 +119,20 @@ export function NeuralCoreScene({
     });
 
     const aiCoreMat = new THREE.MeshPhysicalMaterial({
-      color: 0x38bdf8,
-      emissive: 0x0369a1,
+      color: 0x00f0ff,
+      emissive: 0x006680,
       emissiveIntensity: 1.0,
-      metalness: 0.2,
+      metalness: 0.25,
       roughness: 0.08,
       clearcoat: 1,
       iridescence: 1,
     });
 
     const aiCoreWireMat = new THREE.MeshBasicMaterial({
-      color: 0x7dd3fc,
+      color: 0xfcee0a,
       wireframe: true,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.55,
     });
 
     // -------------------------------------------------------------------------
@@ -197,41 +197,41 @@ export function NeuralCoreScene({
     const latticeFrame = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.BoxGeometry(2.15, 2.15, 2.15)),
       new THREE.LineBasicMaterial({
-        color: 0x38bdf8,
+        color: 0x00f0ff,
         transparent: true,
-        opacity: 0.38,
+        opacity: 0.45,
       }),
     );
     latticeGroup.add(latticeFrame);
     sculpture.add(latticeGroup);
 
     // -------------------------------------------------------------------------
-    // LAYER C: Production AI — Suspended Icosahedral Neural Core + 3 Gyro Rings
+    // LAYER C: Production AI — Sharp Faceted Neural Core + 3 Octagonal Gyro Rings
     // -------------------------------------------------------------------------
     const aiGroup = new THREE.Group();
 
     const aiCore = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(0.95, 1),
+      new THREE.IcosahedronGeometry(0.95, 0),
       aiCoreMat,
     );
     aiGroup.add(aiCore);
 
     const aiShell = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(1.22, 1),
+      new THREE.IcosahedronGeometry(1.22, 0),
       aiCoreWireMat,
     );
     aiGroup.add(aiShell);
 
     const gyro1 = new THREE.Mesh(
-      new THREE.TorusGeometry(1.62, 0.032, 18, 96),
+      new THREE.TorusGeometry(1.62, 0.032, 4, 8),
       gyroMat,
     );
     const gyro2 = new THREE.Mesh(
-      new THREE.TorusGeometry(1.94, 0.024, 18, 96),
+      new THREE.TorusGeometry(1.94, 0.024, 4, 8),
       gyroMat,
     );
     const gyro3 = new THREE.Mesh(
-      new THREE.TorusGeometry(2.26, 0.016, 16, 96),
+      new THREE.TorusGeometry(2.26, 0.018, 4, 8),
       latticeAccentMat,
     );
     aiGroup.add(gyro1, gyro2, gyro3);

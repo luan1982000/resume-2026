@@ -25,9 +25,9 @@ const NAV_ITEMS: NavItem[] = [
   {
     label: TABS.HOME,
     href: ROUTES.HOME,
-    accent: "#38bdf8",
+    accent: "#fcee0a",
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true">
         <path d="M3 10.5 12 3l9 7.5" />
         <path d="M5.5 9.5V20h13V9.5" />
       </svg>
@@ -36,55 +36,55 @@ const NAV_ITEMS: NavItem[] = [
   {
     label: TABS.ABOUT,
     href: ROUTES.ABOUT,
-    accent: "#38bdf8",
+    accent: "#00f0ff",
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <circle cx="12" cy="8" r="4" />
-        <path d="M5 20a7 7 0 0 1 14 0" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true">
+        <rect x="8" y="4" width="8" height="8" />
+        <path d="M5 20v-4l3-2h8l3 2v4" />
       </svg>
     ),
   },
   {
     label: TABS.PROJECT,
     href: ROUTES.PROJECT,
-    accent: "#34d399",
+    accent: "#fcee0a",
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="3" y="7" width="18" height="13" rx="2" />
-        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true">
+        <rect x="3" y="7" width="18" height="13" />
+        <path d="M8 7V4h8v3" />
       </svg>
     ),
   },
   {
     label: TABS.ACHIEVEMENT,
     href: ROUTES.ACHIEVEMENT,
-    accent: "#fbbf24",
+    accent: "#ff2a6d",
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <circle cx="12" cy="9" r="5" />
-        <path d="M8.5 13.5 7 21l5-2.5L17 21l-1.5-7.5" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true">
+        <polygon points="12 3 18 7 18 13 12 17 6 13 6 7" />
+        <path d="M8.5 15.5 7 21l5-2.5L17 21l-1.5-5.5" />
       </svg>
     ),
   },
   {
     label: TABS.CONTACT,
     href: ROUTES.CONTACT,
-    accent: "#60a5fa",
+    accent: "#00f0ff",
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="m4 7 8 6 8-6" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" />
+        <path d="m3 6 9 7 9-7" />
       </svg>
     ),
   },
   {
     label: TABS.BUY_ME_COFFEE,
     href: ROUTES.DONATE,
-    accent: "#f59e0b",
+    accent: "#fcee0a",
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M17 8h1.5a3 3 0 0 1 0 6H17" />
-        <path d="M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true">
+        <path d="M17 8h4v6h-4" />
+        <path d="M4 8h13v9l-3 3H7l-3-3V8Z" />
         <path d="M7 3v2M11 3v2M15 3v2" />
       </svg>
     ),
@@ -116,7 +116,7 @@ export const HomeLayout = ({ children }: { children: ReactNode }) => {
     0,
     NAV_ITEMS.findIndex((item) => item.href === pathname),
   );
-  const activeAccent = NAV_ITEMS[activeIndex]?.accent || "#38bdf8";
+  const activeAccent = NAV_ITEMS[activeIndex]?.accent || "#fcee0a";
 
   const measureActive = useCallback(
     (animate: boolean) => {
@@ -199,7 +199,7 @@ export const HomeLayout = ({ children }: { children: ReactNode }) => {
               aria-hidden="true"
             />
             <span>LEVI</span>
-            <span className="site-nav__year">.26</span>
+            <span className="site-nav__year">//26</span>
           </Link>
 
           {/* Sculpted Glass Dock with Liquid Sliding Active + Hover Pills */}

@@ -19,13 +19,14 @@
 }
 
 .proj-hero__eyebrow {
-  color: #34d399;
+  color: var(--sc-cyber-cyan);
   margin-bottom: 0.75rem;
 }
 
 .proj-hero__title {
   margin: 0;
   color: var(--sc-ink);
+  text-transform: uppercase;
 }
 
 .proj-hero__sub {
@@ -47,32 +48,29 @@
 
 .proj-domain-card {
   text-align: left;
-  border-radius: var(--sc-r-md);
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
   padding: 1rem 1.05rem;
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
   cursor: pointer;
-  transition: transform 180ms var(--sc-ease-out),
-    border-color 200ms var(--sc-ease-out),
-    box-shadow 200ms var(--sc-ease-out);
+  transition: transform 140ms var(--sc-ease-out),
+    border-color 160ms var(--sc-ease-out),
+    background-color 160ms var(--sc-ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .proj-domain-card:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in oklab, var(--dom-accent) 55%, transparent);
+    transform: translate(-2px, -2px);
+    border-color: var(--dom-accent);
   }
 }
 
 .proj-domain-card.is-active {
   border-color: var(--dom-accent);
-  background: linear-gradient(
-    145deg,
-    color-mix(in oklab, var(--dom-accent) 14%, var(--sc-surface)) 0%,
-    var(--sc-surface) 100%
-  );
-  box-shadow: 0 8px 24px -10px color-mix(in oklab, var(--dom-accent) 45%, transparent);
+  border-left: 3px solid var(--dom-accent);
+  background-color: color-mix(in oklab, var(--dom-accent) 12%, var(--sc-surface));
 }
 
 .proj-domain-card__top {
@@ -85,8 +83,8 @@
 .proj-domain-card__dot {
   width: 8px;
   height: 8px;
-  border-radius: 999px;
-  box-shadow: 0 0 10px currentColor;
+  border-radius: 0;
+  box-shadow: 0 0 8px currentColor;
 }
 
 .proj-domain-card__num {
@@ -135,24 +133,25 @@
 }
 
 .proj-bento-card {
-  border-radius: var(--sc-r-lg);
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   cursor: pointer;
   transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms var(--sc-ease-out),
-    box-shadow 220ms var(--sc-ease-out);
+    transform 150ms var(--sc-ease-out),
+    border-color 160ms var(--sc-ease-out),
+    box-shadow 160ms var(--sc-ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .proj-bento-card:hover {
-    transform: translateY(-4px);
-    border-color: color-mix(in oklab, var(--card-accent) 60%, transparent);
+    transform: translate(-2px, -2px);
+    border-color: var(--card-accent);
     box-shadow:
       var(--sc-edge),
-      0 18px 42px -18px color-mix(in oklab, var(--card-accent) 36%, rgba(0, 0, 0, 0.7));
+      4px 4px 0 0 color-mix(in oklab, var(--card-accent) 30%, transparent);
   }
 }
 
@@ -281,8 +280,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 2px;
-  padding: 5px;
-  border-radius: 999px;
+  padding: 4px;
+  border-radius: 0;
   background-color: var(--sc-surface);
   border: 1px solid var(--sc-hairline-strong);
   box-shadow: var(--sc-edge);
@@ -291,21 +290,21 @@
 
 .proj-filter-slider {
   position: absolute;
-  top: 5px;
-  bottom: 5px;
+  top: 4px;
+  bottom: 4px;
   left: 0;
-  border-radius: 999px;
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
   pointer-events: none;
   z-index: 0;
   opacity: 0;
   background: color-mix(in oklab, var(--filter-accent) 18%, var(--sc-surface-2));
-  border: 1px solid color-mix(in oklab, var(--filter-accent) 48%, transparent);
-  box-shadow: 0 4px 16px -6px color-mix(in oklab, var(--filter-accent) 50%, transparent);
+  border: 1px solid var(--filter-accent);
   transition:
-    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    background 300ms ease,
-    border-color 300ms ease;
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 220ms ease,
+    border-color 220ms ease;
 }
 
 .proj-filter-slider.is-ready {
@@ -314,7 +313,7 @@
 
 @media (max-width: 640px) {
   .proj-filter-dock {
-    border-radius: var(--sc-r-lg);
+    border-radius: 0;
   }
   .proj-filter-slider {
     display: none;
@@ -328,15 +327,17 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.45rem 0.92rem;
-  border-radius: 999px;
+  border-radius: 0;
   border: 0;
   background: transparent;
   color: var(--sc-ink-soft);
   font-family: var(--sc-font-display);
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: color 200ms ease;
+  transition: color 180ms ease;
 }
 
 .proj-filter-tab:hover,
@@ -409,25 +410,27 @@
 
 .proj-timeline-year {
   padding: 0.22rem 0.5rem;
-  border-radius: var(--sc-r-pill);
+  border-radius: 0;
   background-color: var(--sc-surface);
-  border: 1px solid var(--sc-hairline-strong);
+  border: 1px solid var(--sc-accent);
   font-family: var(--sc-font-mono);
   font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--sc-ink);
+  font-weight: 700;
+  color: var(--sc-accent);
 }
 
 .proj-timeline-dot {
   width: 9px;
   height: 9px;
-  border-radius: 999px;
+  border-radius: 0;
+  transform: rotate(45deg);
   background-color: var(--sc-surface-2);
-  border: 2px solid var(--sc-hairline-strong);
+  border: 1px solid var(--sc-cyber-cyan);
 }
 
 .project-row {
-  border-radius: var(--sc-r-lg);
+  border-radius: 0;
+  border-left: 2px solid var(--sc-hairline-strong);
   padding: clamp(1.25rem, 2.3vw, 1.75rem);
   display: grid;
   grid-template-columns: 175px minmax(0, 1fr) 205px;
@@ -436,16 +439,17 @@
   cursor: pointer;
   overflow: hidden;
   transition:
-    transform 190ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 190ms var(--sc-ease-out),
-    box-shadow 190ms var(--sc-ease-out);
+    transform 150ms var(--sc-ease-out),
+    border-color 150ms var(--sc-ease-out),
+    background-color 150ms var(--sc-ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .project-row:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in oklab, var(--row-accent, var(--sc-accent)) 60%, transparent);
-    box-shadow: var(--sc-edge), var(--sc-e2);
+    transform: translate(-2px, -2px);
+    border-color: var(--row-accent, var(--sc-accent));
+    border-left: 3px solid var(--row-accent, var(--sc-accent));
+    background-color: var(--sc-surface-2);
   }
 }
 
@@ -646,9 +650,17 @@
   width: min(760px, 100%);
   max-height: 88vh;
   overflow-y: auto;
-  border-radius: var(--sc-r-lg);
+  border-radius: 0;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 20px) 0,
+    100% 20px,
+    100% 100%,
+    20px 100%,
+    0 calc(100% - 20px)
+  );
   padding: clamp(1.5rem, 3vw, 2.25rem);
-  animation: modalSlideIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: modalSlideIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes modalSlideIn {

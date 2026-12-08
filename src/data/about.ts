@@ -28,7 +28,7 @@ export const SOFTWARE_SKILLS: SkillCategory[] = [
   {
     name: "FRONTEND",
     tagline: "Interfaces with speed, motion discipline, and accessibility.",
-    color: "#38bdf8",
+    color: "#fcee0a",
     skills: [
       "HTML",
       "CSS",
@@ -45,7 +45,7 @@ export const SOFTWARE_SKILLS: SkillCategory[] = [
   {
     name: "BACKEND",
     tagline: "APIs, relational & document stores, caching, and realtime layers.",
-    color: "#34d399",
+    color: "#00f0ff",
     skills: [
       "NODE JS",
       "EXPRESS JS",
@@ -59,13 +59,13 @@ export const SOFTWARE_SKILLS: SkillCategory[] = [
   {
     name: "AI",
     tagline: "Agent workflows, retrieval pipelines, and LLM integrations.",
-    color: "#818cf8",
+    color: "#ff2a6d",
     skills: ["LANGCHAIN", "LANGGRAPH", "OPENAI API"],
   },
   {
     name: "DEVOPS",
     tagline: "Containerized delivery, reverse proxies, and cloud infrastructure.",
-    color: "#fbbf24",
+    color: "#eef2f6",
     skills: ["DOCKER", "NGINX", "AZURE"],
   },
 ];

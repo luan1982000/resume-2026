@@ -17,18 +17,18 @@ const CATEGORY_META: {
   accent: string;
   sub: string;
 }[] = [
-  { id: "All", label: "All Work", accent: "#34d399", sub: "2019 to 2026" },
-  { id: "AI & LLM", label: "AI & LLM", accent: "#38bdf8", sub: "Agents & RAG" },
-  { id: "Full-Stack", label: "Full-Stack", accent: "#34d399", sub: "End-to-End" },
-  { id: "Front-End", label: "Front-End", accent: "#fbbf24", sub: "UI Systems" },
+  { id: "All", label: "All Work", accent: "#fcee0a", sub: "2019 to 2026" },
+  { id: "AI & LLM", label: "AI & LLM", accent: "#fcee0a", sub: "Agents & RAG" },
+  { id: "Full-Stack", label: "Full-Stack", accent: "#00f0ff", sub: "End-to-End" },
+  { id: "Front-End", label: "Front-End", accent: "#ff2a6d", sub: "UI Systems" },
 ];
 
 const FEATURED_PROJECTS = LIST_PROJECTS.filter((p) => p.featured);
 
 function getCategoryAccent(category: ProjectItem["category"]): string {
-  if (category === "AI & LLM") return "#38bdf8";
-  if (category === "Full-Stack") return "#34d399";
-  return "#fbbf24";
+  if (category === "AI & LLM") return "#fcee0a";
+  if (category === "Full-Stack") return "#00f0ff";
+  return "#ff2a6d";
 }
 
 function extractYear(time: string): string {
@@ -65,25 +65,25 @@ const ProjectSchematic = ({
   if (id === "luyen-viet-with-ai") {
     return (
       <svg viewBox="0 0 360 120" fill="none" className="proj-schematic" aria-hidden="true">
-        <rect x="40" y="24" width="128" height="72" rx="8" stroke="currentColor" strokeOpacity="0.18" />
-        <line x1="56" y1="44" x2="144" y2="44" stroke="currentColor" strokeOpacity="0.28" strokeWidth="2" />
-        <line x1="56" y1="58" x2="128" y2="58" stroke="currentColor" strokeOpacity="0.18" strokeWidth="2" />
+        <rect x="40" y="24" width="128" height="72" stroke="currentColor" strokeOpacity="0.22" />
+        <line x1="56" y1="44" x2="144" y2="44" stroke="currentColor" strokeOpacity="0.32" strokeWidth="2" />
+        <line x1="56" y1="58" x2="128" y2="58" stroke="currentColor" strokeOpacity="0.2" strokeWidth="2" />
         <line x1="56" y1="72" x2="136" y2="72" stroke={accent} strokeWidth="2" />
         <path d="M168 60 H218" stroke={accent} strokeWidth="1.6" strokeDasharray="4 4" />
-        <circle cx="268" cy="60" r="30" stroke={accent} strokeWidth="1.5" strokeOpacity="0.6" />
-        <circle cx="268" cy="60" r="16" stroke={accent} strokeWidth="1.5" />
-        <circle cx="268" cy="60" r="4" fill={accent} />
-        <text x="234" y="106" fill={accent} fontSize="9" fontFamily="monospace">LUYENVIET.IO</text>
+        <polygon points="268,26 298,43 298,77 268,94 238,77 238,43" stroke={accent} strokeWidth="1.5" strokeOpacity="0.7" />
+        <polygon points="268,42 284,51 284,69 268,78 252,69 252,51" stroke={accent} strokeWidth="1.5" />
+        <rect x="264" y="56" width="8" height="8" fill={accent} />
+        <text x="234" y="110" fill={accent} fontSize="9" fontFamily="monospace">LUYENVIET.IO</text>
       </svg>
     );
   }
   if (id === "code-vista") {
     return (
       <svg viewBox="0 0 360 120" fill="none" className="proj-schematic" aria-hidden="true">
-        <path d="M74 38 L46 60 L74 82" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M120 38 L148 60 L120 82" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M74 38 L46 60 L74 82" stroke={accent} strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter" />
+        <path d="M120 38 L148 60 L120 82" stroke={accent} strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter" />
         <line x1="104" y1="34" x2="90" y2="86" stroke="currentColor" strokeOpacity="0.4" strokeWidth="1.6" />
-        <rect x="184" y="28" width="136" height="64" rx="8" stroke={accent} strokeOpacity="0.45" />
+        <rect x="184" y="28" width="136" height="64" stroke={accent} strokeOpacity="0.5" />
         <line x1="200" y1="48" x2="294" y2="48" stroke={accent} strokeWidth="1.8" />
         <line x1="200" y1="62" x2="268" y2="62" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1.8" />
         <line x1="200" y1="76" x2="282" y2="76" stroke="currentColor" strokeOpacity="0.2" strokeWidth="1.8" />
@@ -92,13 +92,13 @@ const ProjectSchematic = ({
   }
   return (
     <svg viewBox="0 0 360 120" fill="none" className="proj-schematic" aria-hidden="true">
-      <rect x="38" y="34" width="68" height="52" rx="6" stroke="currentColor" strokeOpacity="0.22" />
-      <rect x="146" y="24" width="68" height="72" rx="6" stroke={accent} strokeWidth="1.6" />
-      <rect x="254" y="34" width="68" height="52" rx="6" stroke="currentColor" strokeOpacity="0.22" />
+      <rect x="38" y="34" width="68" height="52" stroke="currentColor" strokeOpacity="0.26" />
+      <rect x="146" y="24" width="68" height="72" stroke={accent} strokeWidth="1.6" />
+      <rect x="254" y="34" width="68" height="52" stroke="currentColor" strokeOpacity="0.26" />
       <line x1="106" y1="60" x2="146" y2="60" stroke={accent} strokeWidth="1.5" />
       <line x1="214" y1="60" x2="254" y2="60" stroke={accent} strokeWidth="1.5" />
-      <circle cx="180" cy="60" r="6" fill={accent} />
-      <text x="158" y="108" fill={accent} fontSize="9" fontFamily="monospace">JIRA SYNC</text>
+      <rect x="175" y="55" width="10" height="10" fill={accent} />
+      <text x="158" y="110" fill={accent} fontSize="9" fontFamily="monospace">JIRA SYNC</text>
     </svg>
   );
 };
@@ -125,7 +125,7 @@ export const ListProject = ({ onFilterChange }: ListProjectProps) => {
     0,
     CATEGORY_META.findIndex((c) => c.id === selectedCategory),
   );
-  const activeAccent = CATEGORY_META[activeFilterIdx]?.accent || "#34d399";
+  const activeAccent = CATEGORY_META[activeFilterIdx]?.accent || "#fcee0a";
 
   const selectedIndex = selectedId
     ? filteredProjects.findIndex((p) => p.id === selectedId)
@@ -186,8 +186,7 @@ export const ListProject = ({ onFilterChange }: ListProjectProps) => {
             className="sc-display sc-display--lg proj-hero__title reveal-up"
             style={{ ["--delay" as string]: "110ms" }}
           >
-            Shipped <span className="text-primary">Systems</span> &amp; AI
-            Products.
+            Shipped Systems &amp; AI Products
           </h1>
           <p
             className="sc-body proj-hero__sub reveal-up"

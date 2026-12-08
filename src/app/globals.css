@@ -7,8 +7,8 @@
 @tailwind utilities;
 
 :root {
-  --sc-font-display: var(--font-display), "Instrument Sans", system-ui, sans-serif;
-  --sc-font-text: var(--font-text), "Plus Jakarta Sans", system-ui, sans-serif;
+  --sc-font-display: var(--font-display), "Chakra Petch", system-ui, sans-serif;
+  --sc-font-text: var(--font-text), "IBM Plex Sans", system-ui, sans-serif;
   --sc-font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
 }
 
@@ -25,30 +25,65 @@ html[data-theme="light"] {
 body {
   min-height: 100vh;
   background-color: var(--sc-canvas);
+  background-image:
+    linear-gradient(to right, var(--sc-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--sc-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
   color: var(--sc-ink);
   font-family: var(--sc-font-text);
   overflow-x: clip;
   cursor: auto;
-  transition: background-color 240ms var(--sc-ease-out), color 240ms var(--sc-ease-out);
+  transition: background-color 200ms var(--sc-ease-out), color 200ms var(--sc-ease-out);
 }
 
-/* Light-on-dark optical compensation (taste.md) */
+/* Light-on-dark optical compensation */
 html[data-theme="dark"] body {
   letter-spacing: 0.005em;
-  line-height: 1.65;
+  line-height: 1.64;
 }
 
-/* Editorial architectural utilities */
+/* ============================================================================
+   Angular Cyberpunk Structural Panels (Sharp 0px + Chamfered Clip + Corner Reticles)
+   ============================================================================ */
 .surface-panel {
+  position: relative;
   background-color: var(--sc-surface);
   border: 1px solid var(--sc-hairline);
-  box-shadow: var(--sc-edge), var(--sc-e1);
+  border-radius: 0;
+  box-shadow: var(--sc-edge);
 }
 
 .surface-panel-elevated {
+  position: relative;
   background-color: var(--sc-surface);
-  border: 1px solid var(--sc-hairline);
-  box-shadow: var(--sc-edge), var(--sc-e2);
+  border: 1px solid var(--sc-hairline-strong);
+  border-radius: 0;
+  box-shadow:
+    var(--sc-edge),
+    4px 4px 0 0 color-mix(in oklab, var(--sc-cyber-cyan) 14%, transparent);
+}
+
+/* Signature 45-degree chamfered corner cut utility */
+.cyber-chamfer {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cyber-cut-md)) 0,
+    100% var(--cyber-cut-md),
+    100% 100%,
+    var(--cyber-cut-md) 100%,
+    0 calc(100% - var(--cyber-cut-md))
+  );
+}
+
+.cyber-chamfer-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cyber-cut-sm)) 0,
+    100% var(--cyber-cut-sm),
+    100% 100%,
+    var(--cyber-cut-sm) 100%,
+    0 calc(100% - var(--cyber-cut-sm))
+  );
 }
 
 .hairline-t {
@@ -59,84 +94,111 @@ html[data-theme="dark"] body {
   border-bottom: 1px solid var(--sc-hairline);
 }
 
+/* ============================================================================
+   Cyberpunk Chamfered CTAs — Zero Pill Rounding, Hard Mechanical Snap
+   ============================================================================ */
 .cta-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.82rem 1.55rem;
+  border-radius: 0;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+  background-color: var(--sc-accent);
+  color: var(--sc-accent-ink);
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  transition:
+    transform 120ms var(--sc-ease-out),
+    background-color 140ms var(--sc-ease-out),
+    filter 140ms var(--sc-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta-primary:hover {
+    background-color: var(--sc-cyber-cyan);
+    color: #06070a;
+    transform: translate(-2px, -2px);
+    filter: drop-shadow(3px 3px 0 var(--sc-cyber-red));
+  }
+}
+
+.cta-primary:active {
+  transform: translate(0, 0);
+}
+
+.cta-secondary {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.625rem;
   padding: 0.8rem 1.45rem;
-  border-radius: var(--sc-r-pill);
-  background-color: var(--sc-accent);
-  color: var(--sc-accent-ink);
-  font-family: var(--sc-font-display);
-  font-weight: 600;
-  font-size: 0.9375rem;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  text-decoration: none;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: transform 150ms var(--sc-ease-out), opacity 150ms var(--sc-ease-out), box-shadow 180ms var(--sc-ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .cta-primary:hover {
-    opacity: 0.92;
-    transform: translateY(-1px);
-    box-shadow: var(--sc-e2);
-  }
-}
-
-.cta-primary:active {
-  transform: scale(0.97);
-}
-
-.cta-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.625rem;
-  padding: 0.8rem 1.4rem;
-  border-radius: var(--sc-r-pill);
+  border-radius: 0;
   background-color: var(--sc-surface);
   color: var(--sc-ink);
   font-family: var(--sc-font-display);
-  font-weight: 500;
-  font-size: 0.9375rem;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   white-space: nowrap;
   text-decoration: none;
   border: 1px solid var(--sc-hairline-strong);
-  box-shadow: var(--sc-edge);
+  box-shadow: inset 3px 0 0 var(--sc-cyber-cyan);
   cursor: pointer;
-  transition: transform 150ms var(--sc-ease-out), border-color 160ms var(--sc-ease-out), background-color 160ms var(--sc-ease-out);
+  transition:
+    transform 120ms var(--sc-ease-out),
+    border-color 140ms var(--sc-ease-out),
+    background-color 140ms var(--sc-ease-out),
+    color 140ms var(--sc-ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .cta-secondary:hover {
     border-color: var(--sc-accent);
     background-color: var(--sc-surface-2);
-    transform: translateY(-1px);
+    color: var(--sc-accent);
+    box-shadow:
+      inset 3px 0 0 var(--sc-accent),
+      3px 3px 0 0 color-mix(in oklab, var(--sc-accent) 28%, transparent);
+    transform: translate(-1px, -1px);
   }
 }
 
 .cta-secondary:active {
-  transform: scale(0.97);
+  transform: translate(0, 0);
 }
 
-/* Custom scrollbar */
+/* Sharp Rectilinear Scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--sc-canvas);
 }
 
 ::-webkit-scrollbar-thumb {
   background: var(--sc-hairline-strong);
-  border-radius: 999px;
+  border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb:hover {

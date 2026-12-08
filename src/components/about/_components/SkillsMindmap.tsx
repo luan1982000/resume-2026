@@ -17,7 +17,7 @@ const MARKDOWN = [
 
 const OPTIONS = {
   ...deriveOptions({
-    color: ["#38bdf8", ...SOFTWARE_SKILLS.map((branch) => branch.color)],
+    color: ["#fcee0a", ...SOFTWARE_SKILLS.map((branch) => branch.color)],
     colorFreezeLevel: 2,
     lineWidth: 2,
     maxWidth: 160,

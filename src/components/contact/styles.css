@@ -20,8 +20,14 @@
 .contact-direct,
 .contact-socials,
 .contact-form-panel {
-  border-radius: var(--sc-r-lg);
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  border-left: 2px solid var(--sc-hairline-strong);
   padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.contact-form-panel {
+  border-left: 3px solid var(--sc-accent);
 }
 
 .contact-direct__heading {
@@ -70,19 +76,22 @@
 }
 
 .contact-copy-btn {
-  padding: 0.28rem 0.72rem;
-  border-radius: var(--sc-r-pill);
+  padding: 0.3rem 0.78rem;
+  border-radius: 0;
   border: 1px solid var(--sc-hairline-strong);
   background-color: var(--sc-surface-2);
   color: var(--sc-ink);
   font-family: var(--sc-font-mono);
   font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   cursor: pointer;
 }
 
 .contact-copy-btn:hover {
   border-color: var(--sc-accent);
-  color: var(--sc-accent);
+  background-color: var(--sc-accent);
+  color: var(--sc-accent-ink);
 }
 
 .contact-socials__grid {
@@ -100,20 +109,21 @@
 
 .contact-social-item {
   padding: 0.8rem 0.95rem;
-  border-radius: var(--sc-r-md);
+  border-radius: 0;
   border: 1px solid var(--sc-hairline);
+  border-left: 2px solid var(--sc-cyber-cyan);
   background-color: var(--sc-surface-2);
   text-decoration: none;
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  transition: border-color 150ms var(--sc-ease-out), transform 150ms var(--sc-ease-out);
+  transition: border-color 140ms var(--sc-ease-out), transform 140ms var(--sc-ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .contact-social-item:hover {
     border-color: var(--sc-accent);
-    transform: translateY(-1px);
+    transform: translate(-2px, -2px);
   }
 }
 
@@ -167,12 +177,12 @@
 .contact-input {
   width: 100%;
   padding: 0.78rem 0.95rem;
-  border-radius: var(--sc-r-md);
+  border-radius: 0;
   border: 1px solid var(--sc-hairline-strong);
   background-color: var(--sc-canvas);
   color: var(--sc-ink);
   font-size: 0.95rem;
-  transition: border-color 150ms var(--sc-ease-out), box-shadow 150ms var(--sc-ease-out);
+  transition: border-color 140ms var(--sc-ease-out), box-shadow 140ms var(--sc-ease-out);
 }
 
 .contact-input::placeholder {
@@ -182,7 +192,7 @@
 .contact-input:focus {
   outline: none;
   border-color: var(--sc-accent);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--sc-accent) 20%, transparent);
+  box-shadow: 3px 3px 0 0 color-mix(in oklab, var(--sc-accent) 32%, transparent);
 }
 
 .contact-textarea {

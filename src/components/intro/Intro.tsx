@@ -37,7 +37,7 @@ const LENS_MODES: {
     id: "ai",
     fStop: "f/1.4",
     label: "AI Systems",
-    accent: "#38bdf8",
+    accent: "#fcee0a",
     headline: "Wide-open LLM & Agent Pipelines",
     caption:
       "LangGraph retrieval, SharePoint enterprise wikis, and solo AI products like luyenviet.io.",
@@ -46,7 +46,7 @@ const LENS_MODES: {
     id: "fullstack",
     fStop: "f/4.0",
     label: "Full-Stack",
-    accent: "#34d399",
+    accent: "#00f0ff",
     headline: "Balanced Architecture at Scale",
     caption:
       "Next.js, React, Node.js, PostgreSQL & Redis powering 20,000+ active users reliably.",
@@ -55,7 +55,7 @@ const LENS_MODES: {
     id: "creative",
     fStop: "f/8.0",
     label: "Creative Craft",
-    accent: "#f59e0b",
+    accent: "#ff2a6d",
     headline: "Razor-Sharp Visual Storytelling",
     caption:
       "Photography, video editing, and technical storytelling on YouTube @KhungLongAnCo.",
@@ -85,16 +85,15 @@ export const Intro: React.FC = () => {
                 style={{ backgroundColor: currentLens.accent }}
                 aria-hidden="true"
               />
-              <span>Senior Full-Stack &amp; AI Engineer · Hanoi</span>
+              <span>HANOI // SENIOR FULL-STACK &amp; AI ENGINEER</span>
             </div>
 
             <h1
               className="sc-display home-hero__title reveal-up"
               style={{ ["--delay" as string]: "140ms" }}
             >
-              I&apos;m <span className="home-hero__accent">Luan</span> (Levi),
-              <br />
-              Web &amp; AI Builder.
+              LUAN (LEVI)
+              <span className="home-hero__subline">WEB &amp; AI ARCHITECT</span>
             </h1>
 
             <p
@@ -124,9 +123,7 @@ export const Intro: React.FC = () => {
                     onClick={() => setLensMode(item.id)}
                     className={`home-lens-btn ${active ? "is-active" : ""}`}
                     style={
-                      active
-                        ? ({ ["--lens-accent" as string]: item.accent } as React.CSSProperties)
-                        : undefined
+                      { ["--lens-accent" as string]: item.accent } as React.CSSProperties
                     }
                   >
                     <span className="home-lens-btn__fstop">{item.fStop}</span>
@@ -142,18 +139,6 @@ export const Intro: React.FC = () => {
             >
               <Link href={ROUTES.ABOUT} className="cta-primary">
                 <span>Explore Interactive Story</span>
-                <svg
-                  className="w-4 h-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14m-6-6 6 6-6 6" />
-                </svg>
               </Link>
 
               <a
@@ -162,7 +147,7 @@ export const Intro: React.FC = () => {
                 rel="noopener noreferrer"
                 className="cta-secondary"
               >
-                <span>Luyện Viết Cùng AI ↗</span>
+                <span>Luyện Viết Cùng AI</span>
               </a>
 
               <a
@@ -230,7 +215,6 @@ export const Intro: React.FC = () => {
           </div>
           <Link href={ROUTES.PROJECT} className="home-text-link">
             <span>All {LIST_PROJECTS.length} projects</span>
-            <span aria-hidden="true">→</span>
           </Link>
         </div>
 

@@ -83,7 +83,7 @@ export const Contact = () => {
         eyebrow="Direct Line · Hanoi (GMT+7)"
         subtitle="Open for freelance web products, Next.js front-end leadership, and applied AI engineering projects."
       >
-        Get in <span className="text-primary">Touch</span>
+        Get in Touch
       </Title>
 
       <div className="contact-grid">
